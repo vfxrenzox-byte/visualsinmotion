@@ -1,646 +1,363 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="prism">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renzo Visuals — Portfolio</title>
-<meta name="description" content="Renzo Visuals: audio-reactive visuals and immersive experiences.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<title>Renzo Visuals — Visuals in motion</title>
+<meta name="description" content="Renzo Visuals: video editing, VFX and visuals for artists, brands and hospitality.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://visualsinmotion.netlify.app/">
 <meta property="og:title" content="Renzo Visuals — Visuals in Motion">
-<meta property="og:description" content="Audio-reactive visuals and immersive experiences by Renzo.">
+<meta property="og:description" content="Video editing, VFX and visuals by Renzo. Watch the 2026 showreel.">
 <meta property="og:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Archivo:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-  :root{--bg:#fff;--fg:#111;--mute:#8a8a8a;--line:#e6e6e6;--accent:#111;--pad:clamp(16px,3vw,40px)}
-  body.dark{--bg:#000;--fg:#f2f2f2;--mute:#8d8d8d;--line:#222;--accent:#fff}
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
-  body{overflow-x:hidden}
-  body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",system-ui,-apple-system,Arial,sans-serif;font-size:clamp(15px,.45vw + 10px,20px);line-height:1.45;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
-  a{color:inherit;text-decoration:none}
-  img,video{display:block;max-width:100%}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JB Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JB Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 
-  /* ---------- top bar ---------- */
-  header{position:sticky;top:0;z-index:20;background:var(--bg);transition:background .4s;
-    display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr 1fr auto;align-items:center;gap:10px;padding:18px var(--pad)}
-  header a,header .lang{font-size:1em;font-weight:500}
-  header nav a{transition:color .2s}
-  header nav a{text-underline-offset:5px;text-decoration-thickness:1.5px}
-  header nav a:hover,header nav a.on{text-decoration:underline}
-  .home-logo img{width:46px;height:46px}
-  header nav a.home-logo.on,header nav a.home-logo:hover{text-decoration:none}
-  .sliced.mini{font-size:clamp(18px,2vw,28px)}
-  header nav,.navL,.navR{display:contents}
-  .navL a:nth-child(2){justify-self:center}
-  .navR a{justify-self:center}
-  .brand{justify-self:center}
+:root{--bg:#060608;--fg:#f2f2f5;--mute:#80808c;--line:#1e1e26;--line2:#3a3a48;--grid:rgba(255,255,255,.03);--hdr:rgba(6,6,8,.6);
+  --panel:rgba(10,10,14,.7);--hudc:#7ad7ff;--dot:#fff;--stage:#000;--reelfg:#f2f2f5;--reelmute:#6e6e7a;--cardsh:0 0 40px rgba(150,120,255,.25);
+  --barc:linear-gradient(90deg,#7ad7ff,#b48cff,#ff7ab6);--shim:rgba(180,140,255,.08);--logofx:none;--photofx:none}
+.hero h1{background:linear-gradient(100deg,#fff 0 40%,#7ad7ff 50%,#b48cff 56%,#ff7ab6 62%,#fff 72%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+.hero h1 .lt{-webkit-text-fill-color:var(--mute)}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+.cta{background:#fff;color:#060608}
+.pill{background:#fff;color:#060608}
 
-  .lang{justify-self:end;display:flex;gap:6px;color:var(--mute)}
-  .lang button{color:var(--mute);font-weight:500;transition:color .2s}
-  .lang button.on{color:var(--fg)}
-  .lang button:hover{color:var(--accent)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",system-ui,Arial,sans-serif;font-size:16px;line-height:1.45;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+.mono{font-family:"JB Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.mute{color:var(--mute)}
+:root{--pad:clamp(16px,3vw,40px)}
 
-  main{padding:0 var(--pad)}
-  .page{display:none}
-  .page.on{display:block;animation:fade .45s ease}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-  .label{font-size:1em;font-weight:500}
-  .label::before{content:"["}.label::after{content:"]"}
-  .mute{color:var(--mute)}
+/* background grid lines */
+.gridlines{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:calc((100vw - 2*var(--pad))/6) 120px;background-position:var(--pad) 0}
 
-  /* ---------- front page ---------- */
-  .accent{color:var(--accent)}
-  #p-home{position:relative}
-  .h-hero{position:relative;z-index:1;margin:30px calc(-1 * var(--pad)) 0}
-  .h-hero img{width:100%;height:min(54vh,600px);object-fit:cover;object-position:center 45%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-  .h-stroke{position:absolute;z-index:0;left:calc(-1 * var(--pad) - 150px);top:24vw;width:clamp(180px,17vw,300px);pointer-events:none}
-  .h-info,.h-work{position:relative;z-index:1}
-  .h-hero video{width:100%;height:100%;object-fit:cover;opacity:.75}
-  .h-logo{position:absolute;left:50%;top:50%;width:clamp(200px,30vw,440px);transform:translate(-50%,-50%);animation:float 6s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translate(-50%,-50%) rotate(-3deg)}50%{transform:translate(-50%,-53%) rotate(3deg)}}
-  .h-info{padding:40px 0 30px;max-width:820px}
-  .h-info .big{margin:16px 0 18px;font-size:clamp(22px,2.5vw,38px);line-height:1.1;letter-spacing:-.035em;white-space:pre-line}
-  .h-more:hover{color:var(--fg)}
-  .h-work{padding:30px 0 70px}
-  .h-feature{display:block;margin:18px auto 26px;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/8;max-height:58vh;max-width:calc(58vh * 2)}
-  .h-feature video{width:100%;height:100%;object-fit:cover}
-  .h-list{list-style:none}
-  .h-list a,.h-list .loading{display:grid;grid-template-columns:minmax(90px,22%) 1fr;gap:10px;font-size:clamp(20px,2.8vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1.15;text-transform:uppercase}
-  .h-list a{transition:opacity .2s}
-  .h-list:hover a{opacity:.25}
-  .h-list:hover a:hover{opacity:1}
-  .h-list a:hover,.h-list a.on{color:var(--accent)}
-  .h-all{display:inline-block;margin-top:38px;font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em;border-bottom:2px solid currentColor;padding-bottom:2px;transition:opacity .2s}
-  .h-all:hover{opacity:.5}
-  .h-fill{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
-  @media (max-width:1100px){.h-fill{grid-template-columns:repeat(2,1fr)}}
-  .fill{position:relative}
-  .h-fill video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000}
-  @media (max-width:600px){.h-fill{grid-template-columns:1fr}}
-  @media (max-width:820px){.h-stroke{top:34vw;width:170px;left:-105px}}
-  .h-list .loading{color:#59e04a;text-transform:none}
-  /* ---------- home ---------- */
-  .intro{position:relative;margin-top:10px;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/7}
-  .intro video{width:100%;height:100%;object-fit:cover}
-  .intro .sliced{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-  .intro-cap{display:flex;justify-content:space-between;gap:20px;padding:10px 0 46px;font-weight:500;text-transform:uppercase}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 10px;padding-bottom:40px}
-  .card{display:block}
-  .card .media{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/10}
-  .card video,.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-  .card:hover video,.card:hover img{transform:scale(1.03)}
-  .card .meta{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-weight:500;text-transform:uppercase}
-  .card .meta span:last-child{color:var(--mute)}
-  .cursor{position:fixed;left:0;top:0;z-index:50;pointer-events:none;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
-    background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;
-    transform:scale(0);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-  .cursor.show{transform:scale(1)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:14px var(--pad);
+  background:var(--hdr);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;filter:var(--logofx)}
+nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:13px;font-weight:500}
+nav a{opacity:.75;transition:opacity .2s}
+nav a:hover{opacity:1}
+nav .soon{opacity:.35}
+.hdr-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap}
 
-  /* sliced headline */
-  .sliced{display:inline-block;position:relative;font-family:"Archivo",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;
-    font-size:clamp(30px,6.4vw,96px);line-height:1;letter-spacing:-.03em;color:transparent;white-space:nowrap;padding:0 .12em}
-  .sliced span{position:absolute;inset:0;padding:0 .12em;white-space:nowrap;color:#f3efe9}
-  .sliced span:nth-child(1){clip-path:inset(0 -30% 70% -30%);animation:s1 4s ease-in-out infinite}
-  .sliced span:nth-child(2){clip-path:inset(30% -30% 50% -30%);color:var(--accent);animation:s2 4s ease-in-out infinite}
-  .sliced span:nth-child(3){clip-path:inset(50% -30% 30% -30%);animation:s3 4s ease-in-out infinite}
-  .sliced span:nth-child(4){clip-path:inset(70% -30% 0 -30%);animation:s4 4s ease-in-out infinite}
-  .sliced.ink span{color:var(--fg)} .sliced.ink span:nth-child(2){color:var(--fg)}
-  @keyframes s1{0%,100%{transform:translateX(0)}50%{transform:translateX(.04em)}}
-  @keyframes s2{0%,100%{transform:translateX(-.06em)}50%{transform:translateX(.05em)}}
-  @keyframes s3{0%,100%{transform:translateX(.08em)}50%{transform:translateX(-.05em)}}
-  @keyframes s4{0%,100%{transform:translateX(-.03em)}50%{transform:translateX(.06em)}}
+section{position:relative;z-index:1}
 
-  /* ---------- project page (dark) ---------- */
-  .p-hero{position:relative;margin-top:10px;border-radius:6px;overflow:hidden;background:#000}
-  .p-hero video,.p-hero img{width:100%;aspect-ratio:16/9;max-height:68vh;object-fit:cover}
-  .sound{position:absolute;right:14px;bottom:14px;padding:8px 12px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;font-weight:500;font-size:.87em;backdrop-filter:blur(6px)}
-  .sound:hover{color:#fff;background:rgba(0,0,0,.85)}
-  .p-title{font-size:clamp(32px,4vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1;margin:40px 0 34px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:56px}
-  .row .left .mute{margin-top:18px;max-width:340px}
-  .row .right p{max-width:640px;font-size:1.12em;line-height:1.5}
-  .row .right p+p{margin-top:14px}
-  .figs{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:-26px 0 60px}
-  .figs figure{grid-column:2;max-width:640px}
-  .figs figure img{width:100%;border-radius:6px;max-height:60vh;object-fit:cover}
-  .figs figure.tall img{width:auto;max-width:min(100%,400px);object-fit:contain}
-  .figs figcaption{color:var(--mute);margin-top:8px;font-size:.87em}
-  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin:-30px 0 70px}
-  .pgrid video,.pgrid img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:6px;background:#000;display:block}
-  .pgrid figcaption{color:var(--mute);margin-top:8px;font-size:.87em;line-height:1.35}
-  .credits dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
-  .credits dt{font-weight:500}
-  .credits dd{color:var(--mute)}
-  .watch{display:inline-block;margin-top:18px;font-weight:500}
-  .watch:hover{color:var(--accent)}
-  .pager{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:26px 0 70px}
-  .pager a{display:block}
-  .pager small{display:block;color:var(--mute);font-size:1em;font-weight:500}
-  .pager strong{display:block;font-size:clamp(24px,3vw,40px);font-weight:500;letter-spacing:-.03em;transition:color .2s}
-  .pager a:hover strong{color:var(--accent)}
-  .pager .next{text-align:right}
+/* HERO */
+.hero{height:100svh;min-height:620px;display:grid;place-items:center;text-align:center;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.hero-c{position:relative;z-index:2;padding:0 20px;max-width:760px}
+.hero h1{font-weight:500;letter-spacing:-.045em;line-height:1.02;font-size:clamp(40px,6.2vw,92px)}
+.hero h1 .lt{display:block;color:var(--mute)}
+.hero p{margin:20px auto 0;max-width:430px;font-size:15px;color:var(--mute)}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:13px 22px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:600;font-size:14px}
+.cta::after{content:"";position:absolute;left:12%;right:12%;bottom:-7px;height:12px;border-radius:50%;filter:blur(9px);z-index:-1;
+  background:linear-gradient(90deg,#7ad7ff,#b48cff,#ff7ab6,#ffd27a,#7ad7ff);background-size:200% 100%;animation:glow 4s linear infinite;opacity:.9}
+@keyframes glow{to{background-position:200% 0}}
+.cta .tri{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 
-  /* ---------- other pages ---------- */
-  .pagehead{margin:40px 0 50px}
-  .big{font-size:clamp(22px,2.6vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.08;max-width:1100px}
-  .about-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-bottom:80px}
-  .about-row p{max-width:560px}
-  .about-row p+p{margin-top:14px}
-  .about-row a{color:var(--accent)}
-  .about-img img{width:min(100%,340px);border-radius:6px}
-  .collab-sec{padding:10px 0 110px}
-  .collabs{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(30px,5vw,80px);margin-top:50px}
-  .collab{display:block;text-align:center}
-  .collab .av{width:clamp(130px,15vw,200px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#eee;display:grid;place-items:center;font-size:40px;transition:transform .3s}
-  .collab .av img{width:100%;height:100%;object-fit:cover}
-  .collab:hover .av{transform:scale(1.04)}
-  .collab .handle{margin-top:12px;font-weight:500}
-  .collab:hover .handle{color:var(--accent)}
-  .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-bottom:90px}
-  form{max-width:560px}
-  label{display:block;margin-bottom:22px}
-  label span{display:block;font-weight:500;margin-bottom:4px}
-  input,textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:17px;padding:8px 0;outline:none;resize:vertical;transition:border-color .2s}
-  input:focus,textarea:focus{border-bottom-color:var(--fg)}
-  .send{font-weight:600;font-size:17px;margin-top:8px}
-  .send::before{content:"[ "}.send::after{content:" ]"}
-  .send:hover{color:var(--accent)}
-  .note{margin-top:14px;color:var(--mute);min-height:1.4em}
-  .soon{min-height:58vh;display:grid;place-items:center}
+/* HUD callouts */
+.hud{position:absolute;z-index:2;color:var(--fg)}
+.hud .box{border:1px solid var(--line2);background:var(--panel);padding:8px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hud .ttl{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line2);padding-bottom:5px;margin-bottom:6px;color:var(--hudc)}
+.hud .lnk{position:absolute;border-top:1px solid var(--line2)}
+.hud .sq{position:absolute;width:7px;height:7px;border:1px solid var(--fg);background:var(--bg)}
+.hud-a{left:var(--pad);top:22vh}
+.hud-a li{list-style:none;display:flex;gap:10px;padding:3px 0}
+.hud-a li span:first-child{color:var(--mute)}
+.hud-b{right:var(--pad);bottom:17vh;width:250px;text-align:left}
+.hud-b p{font-family:"Inter Tight";text-transform:none;font-size:12.5px;letter-spacing:0;line-height:1.4}
+.hud-c{right:var(--pad);top:15vh;text-align:right}
+.hud-c b{display:block;font-weight:500;font-size:20px;letter-spacing:0;color:var(--fg)}
+.hud-d{left:var(--pad);bottom:17vh}
 
-  /* ---------- footer (always black) ---------- */
-  footer{background:#000;color:#f2f2f2;margin-top:20px;--accent:#fff}
-  .f-links{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px var(--pad);font-weight:600;font-size:clamp(15px,1.5vw,22px);text-transform:uppercase;letter-spacing:-.01em}
-  .f-links a:hover,.heart:hover{color:var(--accent)}
-  .heart{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;font-weight:600;font-size:inherit;color:inherit}
-  .heart svg{width:.9em;height:.9em}
-  .heart path{fill:none;stroke:currentColor;stroke-width:2.4;transition:fill .2s,stroke .2s}
-  .heart.liked path{fill:var(--accent);stroke:var(--accent)}
-  .heart.pop svg{animation:pop .45s ease}
-  #likes:not(:empty)::before{content:"· "}
-  @keyframes pop{30%{transform:scale(1.35)}60%{transform:scale(.9)}100%{transform:scale(1)}}
-  .f-mid{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px var(--pad) 60px}
-  .f-mid img{width:clamp(110px,12vw,160px);margin-bottom:26px}
-  .f-mid p{max-width:400px;font-weight:600;font-size:clamp(18px,1.8vw,24px);line-height:1.15;letter-spacing:-.02em}
-  .f-cta{margin-top:18px;font-weight:600;font-size:clamp(18px,1.8vw,24px);color:var(--accent)}
-  .f-cta:hover{color:#fff}
-  .f-strip{height:clamp(110px,16vw,260px);overflow:hidden}
-  .f-strip img{width:100%;height:100%;object-fit:cover}
+.worked{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,54px);flex-wrap:wrap;padding:22px var(--pad);border-top:1px solid var(--line)}
+.worked a{font-weight:600;font-size:15px;opacity:.55;transition:opacity .2s}
+.worked a:hover{opacity:1}
 
-  /* ---------- info page ---------- */
-  .info{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,6vw,110px);align-items:center;padding:60px 0 110px}
-  .info-img{justify-self:center;width:min(100%,380px)}
-  .info-img img{width:100%;aspect-ratio:2/3;object-fit:cover;border:8px solid #000;background:#000}
-  .info-img img.is-logo{object-fit:contain;padding:12%}
-  .info .big{font-size:clamp(22px,2.6vw,42px);line-height:1.04;letter-spacing:-.045em;white-space:pre-line}
-  .info-small{margin-top:34px;max-width:560px}
-  .info-small p+p{margin-top:12px}
-  .info-small a{color:var(--accent)}
+/* SHOWREEL stage */
+.reel{height:100svh;min-height:620px;overflow:hidden;perspective:900px;background:var(--stage)}
+.stage3d{position:absolute;inset:0;transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:50%;width:clamp(120px,13vw,200px);aspect-ratio:4/5;margin:calc(clamp(120px,13vw,200px)*-.625) 0 0 calc(clamp(120px,13vw,200px)*-.5);
+  border-radius:4px;background:#111 center/cover;box-shadow:var(--cardsh);will-change:transform,opacity;cursor:pointer}
+.reel-t{position:absolute;inset:0;z-index:3;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;align-content:start;padding:clamp(80px,13vh,140px) var(--pad) 0;color:var(--reelfg)}
+.reel-t h2{font-weight:500;letter-spacing:-.05em;line-height:.95;font-size:clamp(40px,7vw,112px)}
+.reel-t h2:last-child{text-align:right}
+.reel-t em{font-style:normal;color:var(--reelmute)}
+.reel-b{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 var(--pad) 30px;color:var(--reelfg)}
+.reel-b p{max-width:280px;font-size:14px}
+.play{pointer-events:auto;display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
+.play i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--reelfg);color:var(--stage);transition:transform .3s}
+.play:hover i{transform:scale(1.08)}
+.play i::before{content:"";margin-left:4px;border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent}
 
-  @media (max-width:820px){
-    header{grid-template-columns:repeat(4,1fr);row-gap:12px;padding-top:12px;padding-bottom:12px}
-    header nav{display:contents}
-    .home-logo{grid-column:1;grid-row:1;justify-self:start}
-    .home-logo img{width:38px;height:38px}
-    .brand{grid-column:2/4;grid-row:1;justify-self:center}
-    .lang{grid-column:4;grid-row:1}
-    .navL a:nth-child(2),.navR a{grid-row:2;justify-self:center!important}
-    .navL a:nth-child(2){grid-column:1;justify-self:start!important}
-    .navR a:nth-child(3){justify-self:end!important}
-    .sliced.mini{font-size:17px}
-    .grid,.row,.about-row,.contact-row,.info,.credits dl,.figs{grid-template-columns:1fr}
-    .pgrid{grid-template-columns:1fr 1fr}
-    .figs figure{grid-column:1}
-    .f-links{flex-wrap:wrap;justify-content:center;gap:14px 26px}
-    .intro{aspect-ratio:16/10}
-    .card{cursor:pointer}
-    .cursor{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  .home-logo{position:relative;display:inline-block}
-  .home-logo .lg{position:relative;display:block;width:46px;height:46px}
-  .home-logo .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-  .home-logo .lg .bloom{filter:blur(9px) saturate(1.6);opacity:.25;transform:scale(1.15);animation:bloom 3s ease-in-out infinite}
-  .home-logo .lg .main{animation:lift 3s ease-in-out infinite}
-  .home-logo .lg .shine{position:absolute;inset:0;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat;
-    background:linear-gradient(115deg,transparent 0 38%,rgba(255,255,255,.25) 44%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.25) 56%,transparent 62% 100%);
-    background-size:250% 100%;animation:sweep 3s linear infinite}
-  .home-logo .lg .beam{position:absolute;inset:-6px;border-radius:50%;overflow:hidden;pointer-events:none}
-  .home-logo .lg .beam::before{content:"";position:absolute;top:-30%;bottom:-30%;width:30%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);filter:blur(4px);transform:rotate(25deg);animation:beam 3s linear infinite}
-  @keyframes sweep{from{background-position:130% 0}to{background-position:-30% 0}}
-  @keyframes beam{from{left:-45%}to{left:120%}}
-  @keyframes bloom{0%,100%{opacity:.2}50%{opacity:.7}}
-  @keyframes lift{0%,100%{filter:brightness(1)}50%{filter:brightness(1.15) drop-shadow(0 0 4px rgba(255,255,255,.6))}}
-  .home-logo:hover .lg *{animation-duration:1.4s}
-  @media (max-width:700px){.home-logo .lg{width:38px;height:38px}}
+/* generic section */
+.sec{padding:clamp(80px,12vw,150px) var(--pad)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:40px}
+.sec-h h2{font-weight:500;letter-spacing:-.04em;font-size:clamp(32px,4.4vw,64px);line-height:1}
+
+/* portfolio loading */
+.load{max-width:none}
+.load p.big{font-size:clamp(48px,8vw,128px);letter-spacing:-.05em;line-height:1;font-weight:500}
+.bar{margin-top:28px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--barc);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.barl{display:flex;justify-content:space-between;margin-top:8px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot{aspect-ratio:16/10;border:1px dashed var(--line2);display:flex;flex-direction:column;justify-content:space-between;padding:12px;position:relative;overflow:hidden}
+.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--shim) 50%,transparent 70%);background-size:250% 100%;animation:shim 2.6s linear infinite}
+@keyframes shim{from{background-position:150% 0}to{background-position:-100% 0}}
+
+/* info */
+.info{display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:clamp(30px,6vw,100px);align-items:center}
+.ph{position:relative;max-width:380px}
+.ph img{width:100%;filter:var(--photofx);border-radius:2px}
+.ph .tag{position:absolute;left:100%;top:18%;display:flex;align-items:center;gap:0;white-space:nowrap}
+.ph .tag hr{width:clamp(30px,5vw,80px);border:0;border-top:1px solid var(--line2)}
+.ph .tag span{border:1px solid var(--line2);background:var(--panel);padding:5px 8px}
+.ph .corner{position:absolute;width:14px;height:14px;border:1px solid var(--fg)}
+.info .big{font-size:clamp(22px,2.4vw,36px);font-weight:500;letter-spacing:-.035em;line-height:1.12}
+.specs{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:9px 28px;border-top:1px solid var(--line);padding-top:18px}
+.specs dt{color:var(--mute)}
+.specs dd{font-family:"Inter Tight";text-transform:none;letter-spacing:0;font-size:14px}
+
+/* service */
+.soonbox{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--line);padding:22px}
+
+/* footer */
+footer{position:relative;z-index:1;padding:clamp(80px,12vw,150px) var(--pad) 26px;text-align:center}
+footer h2{font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,8vw,128px)}
+footer h2 a{color:var(--mute);transition:color .2s}
+footer h2 a:hover{color:var(--fg)}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+.socials a{border:1px solid var(--line2);border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.socials a:hover{background:var(--fg);color:var(--bg)}
+.fbar{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:18px;border-top:1px solid var(--line)}
+.fbar img{width:34px;filter:var(--logofx)}
+
+/* modal */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1280px);width:100%;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog video{width:100%;border-radius:4px;background:#000}
+dialog .x{position:absolute;right:0;top:-38px;color:#fff}
+
+@media (max-width:900px){
+  header{grid-template-columns:1fr auto}
+  nav{display:none}
+  .hud-a,.hud-c{display:none}
+  .hud-b{left:var(--pad);right:var(--pad);width:auto;bottom:118px}
+  .hud-d{display:none}
+  .reel-t{grid-template-columns:1fr}
+  .reel-t h2:last-child{text-align:left;margin-top:10px}
+  .load,.info{grid-template-columns:1fr}
+  .ph .tag{display:none}
+  .worked{gap:10px 20px}
+  .worked a{font-size:13px}
+}
+@media (max-width:600px){.hud-b{display:none}.slots{grid-template-columns:1fr}.reel-b{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-  <header>
-    <nav>
-      <span class="navL">
-        <a href="#home" class="home-logo" aria-label="Home"><span class="lg"><img class="bloom" src="assets/logo.png" alt=""><img class="main" src="assets/logo.png" alt="Renzo Visuals"><span class="shine"></span><span class="beam"></span></span></a>
-        <a href="#projects" data-i18n="nav.projects">Portfolio</a>
-      </span>
-    </nav>
-    <a class="brand" href="#home" aria-label="Visuals in Motion"><span class="sliced ink mini" aria-label="Visuals in Motion">Visuals in Motion<span aria-hidden="true">Visuals in Motion</span><span aria-hidden="true">Visuals in Motion</span><span aria-hidden="true">Visuals in Motion</span><span aria-hidden="true">Visuals in Motion</span></span></a>
-    <nav>
-      <span class="navR">
-        <a href="#about" data-i18n="nav.about">Info</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-        <a href="#service" data-i18n="nav.service">Service</a>
-      </span>
-    </nav>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button>/<button type="button" data-lang="nl">NL</button></div>
-  </header>
+<div class="gridlines" aria-hidden="true"></div>
 
-  <main>
-    <section class="page" id="p-home">
-      <img class="h-stroke" src="assets/red-stroke.png" alt="" aria-hidden="true">
-      <div class="h-hero"><img src="assets/hero-strokes.png" alt=""></div>
-      <div class="h-info">
-        <p class="label accent" data-i18n="info">Info</p>
-        <p class="big" data-i18n="info.big"></p>
-        <a class="label accent h-more" href="#about" data-i18n="readmore">Read more</a>
-      </div>
-      <div class="h-work">
-        <p class="label" data-i18n="work">Work</p>
-        <a class="h-feature" id="h-feature" href="#earth"><video id="h-feature-v" muted loop playsinline autoplay></video></a>
-        <ol class="h-list" id="h-list"></ol>
-        <a class="h-all" href="#projects" data-i18n="viewall">[ view all my work ]</a>
-        <div class="h-fill">
-          <div class="fill"><video src="assets/fill-retro.mp4" poster="assets/fill-retro.jpg" autoplay muted loop playsinline></video><button class="sound fill-snd" type="button" data-i18n="soundOn">Sound on</button></div>
-          <div class="fill"><video src="assets/fill-coffee.mp4" poster="assets/fill-coffee.jpg" autoplay muted loop playsinline></video><button class="sound fill-snd" type="button" data-i18n="soundOn">Sound on</button></div>
-          <div class="fill"><video src="assets/fill-pressstart.mp4" poster="assets/fill-pressstart.jpg" autoplay muted loop playsinline></video><button class="sound fill-snd" type="button" data-i18n="soundOn">Sound on</button></div>
-          <div class="fill"><video src="assets/fill-visuals.mp4" poster="assets/fill-visuals.jpg" autoplay muted loop playsinline></video><button class="sound fill-snd" type="button" data-i18n="soundOn">Sound on</button></div>
-        </div>
-      </div>
-      </div>
-    </section>
+<header>
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="">Renzo</a>
+  <nav>
+    <a href="#showreel">Showreel</a><a href="#portfolio">Portfolio</a><a href="#info">Info</a><a class="soon" href="#service">Service</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hdr-r"><span class="mono mute" id="clock">RTM --:--</span><a class="pill" href="#contact">Get in touch</a></div>
+</header>
 
-    <section class="page" id="p-projects">
-      <div class="intro-cap" style="padding-top:20px"><span>Renzo Visuals</span><span class="mute" data-i18n="tagline">Visual artist &amp; storyteller — Rotterdam</span></div>
-      <div class="grid" id="grid"></div>
-    </section>
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
 
-    <section class="page" id="p-detail"><div id="detail"></div></section>
+  <div class="hud hud-a mono" aria-hidden="true">
+    <div class="box"><div class="ttl"><span>What I do</span><span>[03]</span></div>
+      <ul><li><span>01</span><span>Video editing</span></li><li><span>02</span><span>VFX &amp; motion</span></li><li><span>03</span><span>Cinematic shoots</span></li></ul></div>
+  </div>
+  <div class="hud hud-c mono" aria-hidden="true"><span class="mute">Based in</span><b>Rotterdam, NL</b><span class="mute" id="date">--</span></div>
+  <div class="hud hud-d mono" aria-hidden="true"><span class="mute">[ Scroll ]</span><br>Showreel 2026 ↓</div>
+  <div class="hud hud-b mono">
+    <div class="box"><div class="ttl"><span>Not a studio — just me</span><span>×</span></div>
+      <p>I'm Renzo, a visual artist from Rotterdam. I edit, shoot and add VFX to music videos and promos. From idea to final cut, all in one hand.</p></div>
+  </div>
 
-    <section class="page" id="p-service">
-      <div class="soon"><h1 class="sliced ink" id="soon" aria-label="Coming Soon">Coming Soon<span aria-hidden="true">Coming Soon</span><span aria-hidden="true">Coming Soon</span><span aria-hidden="true">Coming Soon</span><span aria-hidden="true">Coming Soon</span></h1></div>
-    </section>
+  <div class="hero-c">
+    <h1>Visuals in motion.</h1>
+    <p>Video editing, VFX and visuals for artists, brands and hospitality.</p>
+    <button class="cta" data-play><span class="tri"></span>Watch showreel 2026</button>
+  </div>
 
+  <div class="worked">
+    <span class="mono mute">Worked with</span>
+    <a href="https://www.instagram.com/dekkapa/" target="_blank" rel="noopener">Dekkapa</a>
+    <a href="https://www.instagram.com/daisyrutherfordart/" target="_blank" rel="noopener">Daisy Rutherford</a>
+  </div>
+</section>
 
-    <section class="page" id="p-about">
-      <div class="info">
-        <div class="info-img"><img id="about-photo" class="is-logo" src="assets/logo.png" alt="Renzo"></div>
-        <div class="info-text">
-          <p class="big" data-i18n="info.big"></p>
-        </div>
-      </div>
-      <div class="collab-sec" id="collabs">
-        <p class="label" data-i18n="nav.collabs">Collabs</p>
-        <div class="collabs" id="collab-grid"></div>
-      </div>
-    </section>
+<!-- SHOWREEL -->
+<section class="reel" id="showreel">
+  <div class="stage3d" id="stage"></div>
+  <div class="reel-t"><h2>Made in 2026.<br><em>Every frame.</em></h2><h2>Now watch it<br><em>(move)</em></h2></div>
+  <div class="reel-b">
+    <p class="mono">Showreel 2026 — 1:43<br><span style="opacity:.6">Edit, VFX, colour and sound by Renzo</span></p>
+    <button class="play" data-play><i></i>Play showreel</button>
+  </div>
+</section>
 
-    <section class="page" id="p-contact">
-      <div class="pagehead"><p class="label" data-i18n="nav.contact">Contact</p><p class="big" style="margin-top:14px" data-i18n="contact.big">Got a track, an event or a space that needs visuals? Let's talk.</p></div>
-      <div class="contact-row">
-        <p class="mute" data-i18n="contact.sub">For any questions feel free to contact me via social media or through the website</p>
-        <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contact"><p hidden><label>Leave empty <input name="bot-field"></label></p>
-          <label><span data-i18n="f.name">Name*</span><input name="name" required></label>
-          <label><span data-i18n="f.email">Email*</span><input name="email" type="email" required></label>
-          <label><span data-i18n="f.msg">Message*</span><textarea name="message" rows="2" required></textarea></label>
-          <button class="send" type="submit" data-i18n="f.send">Send</button>
-          <div class="note" id="note"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="f-links">
-      <a id="ig" href="#" target="_blank" rel="noopener">Instagram</a>
-      <a id="be" href="https://www.behance.net/renzodesigns1" target="_blank" rel="noopener">Behance</a>
-      <a id="sp" href="#" target="_blank" rel="noopener">Spotify</a>
-      <a id="mail" href="#">E-mail</a>
-      <button id="heart" class="heart" type="button" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span data-i18n="foot.like">Like</span><span id="likes"></span></button>
-      <span>&copy;2026</span>
+<!-- PORTFOLIO -->
+<section class="sec" id="portfolio">
+  <div class="sec-h"><h2>Portfolio</h2><span class="mono mute">[ 2027 ]</span></div>
+  <div class="load">
+    <div>
+      <p class="big">Loading.</p>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="barl mono"><span>Loading 2027</span><span id="pct">0%</span></div>
     </div>
-    <div class="f-mid">
-      <img src="assets/logo.png" alt="Renzo Visuals">
-      <p data-i18n="foot.line">Ideas, collabs or a project in mind? I'd like to hear about it.</p>
-      <a href="#contact" class="f-cta" data-i18n="foot.cta">[ get in touch ]</a>
-    </div>
-    <div class="f-strip"><img src="assets/footer-art.jpg" alt=""></div>
-  </footer>
+  </div>
+</section>
 
+<!-- INFO -->
+<section class="sec" id="info">
+  <div class="sec-h"><h2>Info</h2><span class="mono mute">[ About ]</span></div>
+  <div class="info">
+    <div class="ph">
+      <img src="assets/renzo.jpg" alt="Renzo">
+      <span class="corner" style="left:-6px;top:-6px;border-right:0;border-bottom:0"></span>
+      <span class="corner" style="right:-6px;bottom:-6px;border-left:0;border-top:0"></span>
+      <div class="tag mono"><hr><span>Renzo — Visual artist</span></div>
+    </div>
+    <div>
+      <p class="big">Hey, I'm Renzo. I make work that pulls you in. With visuals, sound and light, I want you to forget where you are for a moment and become part of what you see. If it moves to music, I'm interested.</p>
+      <dl class="specs mono">
+        <dt>Base</dt><dd>Rotterdam, NL</dd>
+        <dt>Study</dt><dd>Immersive Experience, GLR</dd>
+        <dt>Focus</dt><dd>Music videos, promos, VFX</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="sec" id="service" style="padding-top:0">
+  <div class="soonbox"><h3 style="font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em">Service</h3><span class="mono mute">[ Coming soon ]</span></div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <span class="mono mute">[ Contact ]</span>
+  <h2 style="margin-top:16px">Got a project?<br><a href="mailto:vfxrenzox@gmail.com">Let's talk.</a></h2>
+  <div class="socials">
+    <a href="https://www.instagram.com/visualsrenzo/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://open.spotify.com/playlist/3C2BYMZhZOqoBwE9WrJDSx" target="_blank" rel="noopener">Spotify</a>
+    <a href="mailto:vfxrenzox@gmail.com">E-mail</a>
+  </div>
+  <div class="fbar mono"><span class="mute">©2027 Renzo Visuals</span><img src="assets/logo.png" alt="Renzo Visuals"><span class="mute">visualsinmotion</span></div>
+</footer>
+
+<dialog id="dlg"><button class="x mono" id="close">Close ×</button><video id="vid" src="assets/showreel.mp4" controls playsinline preload="none"></video></dialog>
 
 <script>
-  const PROJECTS=[
-    {id:"illusion-of-animation", title:"Illusion of Animation", img:"assets/ioa.jpg", clip:"assets/ioa.mp4", poster:"assets/ioa-poster.jpg", fit:"contain", video:"",
-     subtitle:"A short animation of glowing balls for a standing TV, about how movement can create a feeling.",
-     info:{year:"2026", for:"GLR, school project (Illusie van Beweging)", with:"Solo", tools:"Adobe After Effects", role:"Idea, animation and sound"},
-     intro:"One ball falls down and splits into eight glowing balls. They float calmly through a tunnel of see-through squares. Then the camera suddenly dives into the tunnel, through a rain of little lights, and comes back out. At the end the balls pull together into one ball that falls out of the picture. You watch something calm and dreamy, with one moment where you get pulled in.",
-     chapters:[
-       ["The brief","In the project Illusie van Beweging (illusion of movement) we learned the basics of animation. Everyone made a ball animation for a shared installation with different screens. The ball had to have a clear start and end point. My animation plays on a standing TV, so I made it in 9:16 (1080 × 1920). I looked up how animation principles work myself and used them in my own idea.", {img:"assets/process-ioa-sketch.jpg", caption:"My first sketch: a square with depth, glowing balls and sounds."}],
-       ["Design process","I started with a moodboard, a sketch and a few colours: pink, green, purple and orange on dark blue. Then I tested how movement feels.\nSpeed test: I showed the same movement at three speeds. A ball that moves at one steady speed looks stiff. With easy ease, speeding up and slowing down gently, it seems to float. I chose that for the dreamy feeling.\nFalling ball: with ease-in it goes faster and faster, like real gravity. With squash & stretch it gets longer when it falls fast, so it stays soft.\nTiming: the floating is slow and the dive is fast. That difference makes the dive exciting.\nAfter that I drew a storyboard of 14 shots and made a moving storyboard with sound, so I could see the whole thing before animating. I made three versions: first plain circles for the timing, then soft balls with a glow, and finally the 3D tunnel with sound.", {img:"assets/process-ioa-storyboard.jpg", caption:"My hand-drawn storyboard. Every box is one shot."}],
-       ["Technology","Everything is made in After Effects. The balls are flat circles that I turned into 3D balls with an effect, with colour and a glow. The tunnel is a row of 3D squares, and a 3D camera flies through it. For the dive I used about 110 small lights. I made the sound myself from separate sound effects.\nExport: MP4 (H.264), 1080 × 1920, standing, so it plays straight on the TV.\nNeeded: a standing TV and a USB stick or media player to play the video.", {img:"assets/process-ioa-dive.jpg", caption:"The dive through the lights."}],
-       ["Lessons learned","Working rough first and making it pretty later saved a lot of time, because the timing was already right before I did the details. I learned that the same movement can feel calm or heavy just by changing the speed, and that sound makes movement much stronger.\nOne challenge was the format. I first made it for a 4:3 TV, but my screen became a standing TV. So I rearranged everything for 9:16 and kept the most important part in the middle.", {img:"assets/process-ioa-versions.jpg", caption:"Version 1 (rough), version 2 (test) and version 3 (final)."}]
-     ],
-     process:[
-       {v:"assets/ioa-p1.mp4", img:"assets/ioa-p1.jpg", caption:"Speed test: the same movement with three different speed curves."},
-       {v:"assets/ioa-p2.mp4", img:"assets/ioa-p2.jpg", caption:"First test of the tunnel of squares."},
-       {v:"assets/ioa-p3.mp4", img:"assets/ioa-p3.jpg", caption:"Falling ball test with squash & stretch."},
-       {v:"assets/ioa-p9.mp4", img:"assets/ioa-p9.jpg", caption:"My moving storyboard: the hand-drawn shots put in order with timing."},
-       {v:"assets/ioa-p4.mp4", img:"assets/ioa-p4.jpg", caption:"Version 1: plain circles, only to get the timing right."},
-       {v:"assets/ioa-p5.mp4", img:"assets/ioa-p5.jpg", caption:"Version 2: soft balls with a glow."},
-       {v:"assets/ioa-p6.mp4", img:"assets/ioa-p6.jpg", caption:"First version with the 3D tunnel and camera."},
-       {img:"assets/ioa-p7.jpg", caption:"The tunnel seen from the side, with the balls inside."},
-       {img:"assets/ioa-p8.jpg", caption:"Working in After Effects."}
-     ]},
-    {id:"earth", title:"Earth", img:"assets/earth.jpg", clip:"assets/earth.mp4", poster:"assets/earth-poster.jpg", video:"",
-     subtitle:"An interactive space scene for a holobox, made in TouchDesigner.",
-     info:{year:"2026", for:"Personal project", with:"Solo", tools:"TouchDesigner, Python, webcam", role:"Concept, design and development"},
-     intro:"When you look into the holobox, you see a small earth floating in space. It's made of thousands of little blocks and turns slowly, while the moon goes around it and the sun shines next to it. There are stars, satellites and quiet space music in the background. If you move your hand in front of the box, the earth spins with you. If you wave, meteors start falling.",
-     chapters:[
-       ["The brief","I wanted to make something for a holobox. That's a box where a screen reflects in a sheet of glass, so the image looks like it's floating. My goal was a scene people would want to keep looking at, and that they could control themselves instead of just watching."],
-       ["Design process","I started with one sphere with an earth texture on it and built it up from there. First I made my own texture, then I turned the globe into dots. After that I added the moon, the sun with its own light and a starfield, and later satellites, a space station and meteors. Because it's shown in a holobox, I kept the background black and made sure nothing touched the edges. The webcam interaction came last.", {img:"assets/process-earth.jpg", caption:"Early stage: the first dotted earth with the moon and sun."}],
-       ["Technology","Everything runs live in TouchDesigner. I made the earth texture myself with noise, ramps and a lookup instead of using a map from the internet. The globe is 8,000 small spheres. I placed them with a Fibonacci sphere in Python so they're spread evenly, and each one gets its colour from the texture. The sun and moon have their own lights. A webcam tracks your hand: a swipe turns the earth and a wave starts a meteor shower."],
-       ["Lessons learned","At first there was a visible seam on the globe where the texture met itself. I fixed that by shifting and masking the noise. The dots also bunched up at the top and bottom, which I solved with the Fibonacci sphere. The webcam first reacted to my whole body, so I changed it to only follow hand movement. I also tried adding a full timeline with a story, but it didn't feel like my own work, so I took it out and kept it simple."]
-     ]},
-    {id:"audio-reactive-cd", title:"Audio-reactive CD", img:"assets/cd.jpg", clip:"assets/cd.mp4", poster:"assets/cd-poster.jpg", video:"",
-     subtitle:"A music visual for Dekkapa's track \"Intoxicated\", made together as a collab.",
-     info:{year:"2026", for:"Collab project", with:"Dekkapa", tools:"TouchDesigner", role:"Visual design and development"},
-     intro:"A CD floats through dark space and reflects rainbow colours, just like a real disc. When the track starts, it begins to flip and spin. The glow pulses on the beat, and the blue and purple waves in the background move with the bass.",
-     chapters:[
-       ["The brief","This was a collab with Dekkapa: he made the music, I made the visuals. We wanted his track \"Intoxicated\" to have its own visual. A CD made sense to me because it's such a recognisable music object. It had to react to the song and move with it."],
-       ["Design process","My first idea was lots of CDs flying around like boomerangs. I built it, but it was too busy, so I went with one CD instead. For the look I used a reference of shiny, rainbow-coloured discs on a dark background. Then I worked on the movement: a slow drift, as if the CD is floating, and a constant flip so you see the colours change. At the end I added the waves in the background that react to the music.", {img:"assets/process-cd.jpg", caption:"Work in progress: the CD and the TouchDesigner network behind it."}],
-       ["Technology","I built it in TouchDesigner, starting from a low-poly CD model. The rainbow reflection is made with ramp and noise textures. Noise and Lag CHOPs make it drift. The track is analysed live, and the bass controls the brightness, the bloom, a small size pulse and the waves behind the CD. You can also spin the CD yourself with the webcam."],
-       ["Lessons learned","The CD model I downloaded was actually two separate discs far apart, so rotating it went wrong until I fixed the model. Getting the tilt and spin to look natural took a lot of trying. The audio pulse was too strong at first and the CD jumped out of the frame, so I made it smaller. Because the real track wasn't finished yet, I built everything with a placeholder song and adjusted it again when the real one came in."]
-     ]},
-    {id:"painting", title:"Painting", img:"assets/painting.jpg", clip:"assets/painting.mp4", poster:"assets/painting-poster.jpg", video:"",
-     subtitle:"A 3D visual of a painting by Daisy Rutherford, made in TouchDesigner.",
-     info:{year:"2026", for:"Collab project", with:"Daisy Rutherford (painting)", tools:"TouchDesigner", role:"3D visual and animation"},
-     intro:"The video starts close up, with a landscape of colourful blocks moving up and down like hills. The camera flies low over it until you can see the whole thing. At the end, the full painting stands up, lit like an artwork in a gallery, with a reflection on the floor.",
-     chapters:[
-       ["The brief","The painting is by Daisy Rutherford. In our collab I wanted to show her work in a different way on screen. I didn't want to just copy it. I wanted to turn the flat painting into something with depth that you can fly through.", {img:"assets/painting-original.jpg", caption:"The original painting by Daisy Rutherford.", tall:true}],
-       ["Design process","The idea was to turn every pixel of the painting into a block. Once that worked, I added a slow wave so the blocks move. I planned the camera so it starts close and abstract and ends on the full painting. I chose a warm background instead of black and added a floor reflection, so the last shot looks like a real object in a gallery.", {img:"assets/process-painting.jpg", caption:"Work in progress: building the block landscape in TouchDesigner."}],
-       ["Technology","I made it in TouchDesigner with TOPs and SOPs. The pixels of the painting set the colour and height of thousands of instanced cubes. A slow wave moves through the blocks, and the camera moves slowly around them. The lighting and floor reflection finish it off."],
-       ["Lessons learned","The hardest part was keeping the painting recognisable. With too much height it turned into noise, with too little it looked flat again. I also had to find a balance between the number of cubes and how smoothly it ran. And I noticed that slowly revealing the painting with the camera makes the moment you see the whole thing a lot stronger."]
-     ]}
-  ];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THEME=document.documentElement.dataset.theme;
 
-  // DUTCH TEXTS for each project (same order as the English ones)
-  const PROJECTS_NL={
-    "illusion-of-animation":{
-      subtitle:"Een korte animatie van gloeiende ballen voor een staande tv, over hoe beweging gevoel kan geven.",
-      info:{for:"GLR, schoolproject (Illusie van Beweging)", with:"Solo", tools:"Adobe After Effects", role:"Idee, animatie en geluid"},
-      intro:"Eén bal valt naar beneden en splitst in acht gloeiende ballen. Ze zweven rustig door een tunnel van doorzichtige vierkanten. Dan duikt de camera ineens de tunnel in, door een regen van lichtjes, en komt er weer uit. Aan het eind trekken de ballen samen tot één bal die uit beeld valt. Je kijkt naar iets rustigs en dromerigs, met één moment waarop je even meegetrokken wordt.",
-      chapters:[
-        ["De opdracht","In het project Illusie van Beweging leerden we de basis van animatie. Iedereen maakte een balanimatie voor een gezamenlijke installatie met verschillende schermen. De bal moest een duidelijk begin- en eindpunt hebben. Mijn animatie speelt op een staande tv, dus ik heb hem gemaakt in 9:16 (1080 × 1920). Ik heb zelf uitgezocht hoe animatieprincipes werken en die toegepast in mijn eigen idee.","Mijn eerste schets: een vierkant met diepte, gloeiende ballen en geluiden."],
-        ["Designproces","Ik begon met een moodboard, een schets en een paar kleuren: roze, groen, paars en oranje op donkerblauw. Daarna ging ik testen hoe beweging voelt.\nSnelheidstest: ik liet dezelfde beweging zien met drie snelheden. Een bal die steeds even snel gaat, ziet er stijf uit. Met easy ease, rustig versnellen en afremmen, lijkt hij te zweven. Die heb ik gekozen voor het dromerige gevoel.\nVallende bal: met ease-in gaat hij steeds sneller, net als echte zwaartekracht. Met squash & stretch wordt hij langer als hij snel valt, zodat hij zacht blijft.\nTiming: zweven gaat langzaam, de duik snel. Door dat verschil voelt de duik spannend.\nDaarna tekende ik een storyboard van 14 shots en maakte ik een moving storyboard met geluid, zodat ik het geheel zag voordat ik ging animeren. Ik maakte drie versies: eerst gewone cirkels voor de timing, dan zachte ballen met een gloed, en als laatste de 3D-tunnel met geluid.","Mijn getekende storyboard. Elk vakje is één shot."],
-        ["Gebruikte technologie","Alles is gemaakt in After Effects. De ballen zijn platte cirkels die ik met een effect 3D heb gemaakt, met kleur en een gloed erop. De tunnel is een rij 3D-vierkanten en een 3D-camera vliegt erdoorheen. Voor de duik heb ik ongeveer 110 kleine lichtjes gebruikt. Het geluid heb ik zelf gemaakt van losse geluidseffecten.\nExport: MP4 (H.264), 1080 × 1920, staand, zodat hij direct op de tv afspeelt.\nBenodigd: een staande tv en een USB-stick of mediaspeler om de video af te spelen.","De duik door de lichtjes."],
-        ["Leermomenten","Eerst ruw en daarna pas mooi werken scheelde veel tijd, want de timing was al goed voordat ik de details maakte. Ik heb geleerd dat dezelfde beweging rustig of zwaar kan voelen door alleen de snelheid te veranderen, en dat geluid beweging veel sterker maakt.\nEen uitdaging was het formaat. Eerst maakte ik hem voor een 4:3-tv, maar mijn scherm werd een staande tv. Daarom heb ik alles opnieuw ingedeeld voor 9:16 en het belangrijkste in het midden gehouden.","Versie 1 (ruw), versie 2 (test) en versie 3 (eind)."]
-      ],
-      process:["Snelheidstest: dezelfde beweging met drie verschillende snelheidscurves.","Eerste test van de tunnel van vierkanten.","Test met een vallende bal en squash & stretch.","Mijn moving storyboard: de getekende shots op volgorde gezet, met timing.","Versie 1: gewone cirkels, alleen om de timing goed te krijgen.","Versie 2: zachte ballen met een gloed.","Eerste versie met de 3D-tunnel en camera.","De tunnel van de zijkant, met de ballen erin.","Aan het werk in After Effects."]
-      },
-    "earth":{
-      subtitle:"Een interactieve ruimtescène voor een holobox, gemaakt in TouchDesigner.",
-      info:{for:"Eigen project", with:"Solo", tools:"TouchDesigner, Python, webcam", role:"Concept, ontwerp en ontwikkeling"},
-      intro:"Als je in de holobox kijkt, zie je een kleine aarde die in de ruimte zweeft. Hij bestaat uit duizenden kleine blokjes en draait langzaam, terwijl de maan eromheen gaat en de zon ernaast schijnt. Er zijn sterren, satellieten en rustige ruimtemuziek op de achtergrond. Als je je hand voor de doos beweegt, draait de aarde met je mee. Als je zwaait, beginnen er meteoren te vallen.",
-      chapters:[
-        ["De opdracht","Ik wilde iets maken voor een holobox. Dat is een doos waarin een scherm weerspiegelt in een glasplaat, waardoor het beeld lijkt te zweven. Mijn doel was een scène waar mensen naar willen blijven kijken en die ze zelf kunnen besturen, in plaats van alleen te kijken."],
-        ["Ontwerpproces","Ik begon met één bol met een aardetextuur en bouwde het van daaruit op. Eerst maakte ik mijn eigen textuur, daarna veranderde ik de bol in puntjes. Daarna voegde ik de maan, de zon met een eigen licht en een sterrenhemel toe, en later satellieten, een ruimtestation en meteoren. Omdat het in een holobox te zien is, hield ik de achtergrond zwart en zorgde ik dat niets de randen raakte. De webcaminteractie kwam als laatste.","Vroeg stadium: de eerste aarde van puntjes met de maan en de zon."],
-        ["Gebruikte technologie","Alles draait live in TouchDesigner. De aardetextuur heb ik zelf gemaakt met noise, ramps en een lookup, in plaats van een kaart van internet te gebruiken. De wereldbol bestaat uit 8.000 kleine bolletjes. Die heb ik met een Fibonacci-bol in Python geplaatst, zodat ze gelijkmatig verdeeld zijn, en elk bolletje krijgt zijn kleur uit de textuur. De zon en de maan hebben hun eigen licht. Een webcam volgt je hand: met een veeg draait de aarde en met een zwaai start een meteorenregen."],
-        ["Leermomenten","In het begin zat er een zichtbare naad op de wereldbol, waar de textuur op zichzelf aansloot. Dat heb ik opgelost door de noise te verschuiven en te maskeren. De puntjes klonterden ook samen aan de boven- en onderkant, wat ik oploste met de Fibonacci-bol. De webcam reageerde eerst op mijn hele lichaam, dus ik heb het aangepast zodat hij alleen handbewegingen volgt. Ik heb ook een complete tijdlijn met een verhaal geprobeerd, maar dat voelde niet als mijn eigen werk, dus ik heb het eruit gehaald en het simpel gehouden."]
-      ]},
-    "audio-reactive-cd":{
-      subtitle:"Een muziekvisual voor de track \"Intoxicated\" van Dekkapa, samen gemaakt als collab.",
-      info:{for:"Samenwerking", with:"Dekkapa", tools:"TouchDesigner", role:"Visueel ontwerp en ontwikkeling"},
-      intro:"Een cd zweeft door de donkere ruimte en weerkaatst regenboogkleuren, net als een echte schijf. Als de track begint, gaat hij kantelen en draaien. De gloed pulseert op de beat, en de blauwe en paarse golven op de achtergrond bewegen mee met de bas.",
-      chapters:[
-        ["De opdracht","Dit was een collab met Dekkapa: hij maakte de muziek, ik de visuals. We wilden dat zijn track \"Intoxicated\" een eigen visual kreeg. Een cd vond ik logisch, omdat het zo'n herkenbaar muziekobject is. Het moest reageren op het nummer en met de muziek meebewegen."],
-        ["Ontwerpproces","Mijn eerste idee was een heleboel cd's die als boemerangs rondvlogen. Dat heb ik gebouwd, maar het was te druk, dus ik koos voor één cd. Voor de look gebruikte ik een referentie van glimmende schijven in regenboogkleuren op een donkere achtergrond. Daarna werkte ik aan de beweging: een langzame drift, alsof de cd zweeft, en een constante kanteling zodat je de kleuren ziet veranderen. Als laatste voegde ik de golven op de achtergrond toe die op de muziek reageren.","Work in progress: de cd en het TouchDesigner-netwerk erachter."],
-        ["Gebruikte technologie","Ik heb het gebouwd in TouchDesigner, met een low-poly cd-model als basis. De regenboogreflectie is gemaakt met ramp- en noisetexturen. Noise en Lag CHOPs laten hem driften. De track wordt live geanalyseerd en de bas bepaalt de helderheid, de bloom, een kleine pulsatie in grootte en de golven achter de cd. Je kunt de cd ook zelf laten draaien met de webcam."],
-        ["Leermomenten","Het cd-model dat ik had gedownload bestond eigenlijk uit twee losse schijven ver uit elkaar, dus het draaien ging mis tot ik het model had aangepast. Het kantelen en draaien er natuurlijk uit laten zien kostte veel uitproberen. De audiopuls was eerst te sterk en de cd sprong uit beeld, dus ik heb hem kleiner gemaakt. Omdat de echte track nog niet af was, bouwde ik alles met een tijdelijk nummer en heb ik het opnieuw afgesteld toen de echte binnenkwam."]
-      ]},
-    "painting":{
-      subtitle:"Een 3D-visual van een schilderij van Daisy Rutherford, gemaakt in TouchDesigner.",
-      info:{for:"Samenwerking", with:"Daisy Rutherford (schilderij)", tools:"TouchDesigner", role:"3D-visual en animatie"},
-      intro:"De video begint van dichtbij, met een landschap van kleurrijke blokjes die als heuvels op en neer bewegen. De camera vliegt er laag overheen tot je het geheel ziet. Aan het eind staat het hele schilderij rechtop, belicht als een kunstwerk in een galerie, met een spiegeling op de vloer.",
-      chapters:[
-        ["De opdracht","Het schilderij is van Daisy Rutherford. In onze collab wilde ik haar werk op een andere manier laten zien op een scherm. Ik wilde het niet gewoon kopiëren, maar het platte schilderij veranderen in iets met diepte waar je doorheen kunt vliegen.","Het originele schilderij van Daisy Rutherford."],
-        ["Ontwerpproces","Het idee was om elke pixel van het schilderij een blokje te maken. Toen dat werkte, voegde ik een langzame golf toe zodat de blokjes bewegen. Ik heb de camera zo gepland dat hij dichtbij en abstract begint en eindigt op het hele schilderij. Ik koos voor een warme achtergrond in plaats van zwart en voegde een spiegeling op de vloer toe, zodat het laatste shot eruitziet als een echt object in een galerie.","Work in progress: het blokkenlandschap bouwen in TouchDesigner."],
-        ["Gebruikte technologie","Ik heb het gemaakt in TouchDesigner met TOPs en SOPs. De pixels van het schilderij bepalen de kleur en hoogte van duizenden geïnstancede kubussen. Een langzame golf beweegt door de blokjes en de camera beweegt rustig om ze heen. De belichting en de spiegeling op de vloer maken het af."],
-        ["Leermomenten","Het moeilijkste was om het schilderij herkenbaar te houden. Met te veel hoogte werd het ruis, met te weinig zag het er weer plat uit. Ik moest ook een balans vinden tussen het aantal kubussen en hoe soepel het draaide. En ik merkte dat het schilderij langzaam laten zien met de camera het moment waarop je het geheel ziet een stuk sterker maakt."]
-      ]}
-  };
+/* clock */
+(function(){const c=document.getElementById('clock'),d=document.getElementById('date');
+  function t(){const n=new Date();c.textContent='RTM '+n.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'});
+    d.textContent=n.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Europe/Amsterdam'});}
+  t();setInterval(t,20000);})();
 
-  /* ====================================================================
-     COLLABS + LINKS
-     ==================================================================== */
-  const COLLABS=[
-    {name:"Dekkapa", photo:"assets/collab-dekkapa.png", link:"https://www.instagram.com/dekkapa/"},
-    {name:"Daisy Rutherford", photo:"assets/collab-daisy.png", link:"https://www.instagram.com/daisyrutherfordart/"},
-    {name:"One Of A Kind Music", photo:"assets/collab-ooak.png", link:"https://www.instagram.com/oneofakindmusic.ltd/"}
-  ];
-  const INSTAGRAM="https://www.instagram.com/visualsrenzo/";
-  const SPOTIFY="https://open.spotify.com/playlist/3C2BYMZhZOqoBwE9WrJDSx";
-  const EMAIL="vfxrenzox@gmail.com";
-  const ABOUT_PHOTO="assets/renzo.jpg"; // e.g. "assets/renzo.jpg" (empty = your logo)
+/* video modal */
+(function(){const dl=document.getElementById('dlg'),v=document.getElementById('vid');
+  document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{dl.showModal();v.play().catch(()=>{});}));
+  document.getElementById('close').onclick=()=>dl.close();
+  dl.addEventListener('click',e=>{if(e.target===dl)dl.close();});
+  dl.addEventListener('close',()=>v.pause());})();
 
-  /* ====================================================================
-     LANGUAGE (English / Dutch)
-     ==================================================================== */
-  const UI={
-    en:{ 'nav.home':'Home','nav.projects':'Portfolio','nav.service':'Service','nav.collabs':'Collabs','nav.about':'Info','nav.contact':'Contact',
-      tagline:'Visual artist & storyteller — Rotterdam', soon:'Coming Soon', view:'View', soundOn:'Sound on', soundOff:'Sound off',
-      info:'Info', credits:'Credits', process:'Process', year:'Year', for:'Made for', with:'Worked with', tools:'Software & tech', role:'My role',
-      watch:'[ watch video ]', prev:'Previous', next:'Next',
-      'collabs.sub':"Artists and creators I've worked with",
-      'about.title':'About',
-      'about.p1':"Hi, I'm Renzo, a visual artist and visual storyteller from the Rotterdam area.",
-      'about.p2':"I'm a visual artist in the Immersive Experience program at Grafisch Lyceum Rotterdam, where I turn sound, motion and light into experiences people can feel. Every project there is a chance to experiment, with audio-reactive visuals, interactive installations and real-time graphics that respond to the music and to the people in the room.",
-      'about.p3':"I love turning music into something you can see, telling stories through images, motion and sound, and making pieces people can play with. I work with DJs, artists and spaces that want their audience to feel the sound.",
-      'about.p4':'Open for collabs and projects. <a href="#contact">Get in touch &rarr;</a>',
-      'contact.big':"Got a track, an event or a space that needs visuals? Let's talk.",
-      'contact.sub':'For any questions feel free to contact me via social media or through the website.',
-      'f.name':'Name*','f.email':'Email*','f.msg':'Message*','f.send':'Send',
-      sending:'Sending…', sent:'Thanks! Your message has been sent.', error:'Something went wrong. Please try again later.',
-      'foot.line':"Ideas, collabs or a project in mind? I'd like to hear about it.", 'foot.cta':'[ get in touch ]', 'foot.like':'Like', info:'Info', readmore:'Read more', viewall:'[ view all my work ]', work:'Work', loading:'currently loading',
-      'info.big':"Hey, I'm Renzo.\nVisual artist from the Rotterdam area, studying Immersive Experience at GLR. I make work that pulls you in. With visuals, sound and light, I want you to forget where you are for a moment and become part of what you see, instead of just watching it. If it moves to music, I'm interested." },
-    nl:{ 'nav.home':'Home','nav.projects':'Portfolio','nav.service':'Diensten','nav.collabs':'Collabs','nav.about':'Info','nav.contact':'Contact',
-      tagline:'Visual artist & verhalenverteller — Rotterdam', soon:'Binnenkort', view:'Bekijk', soundOn:'Geluid aan', soundOff:'Geluid uit',
-      info:'Info', credits:'Credits', process:'Proces', year:'Jaar', for:'Gemaakt voor', with:'Samengewerkt met', tools:'Software & techniek', role:'Mijn rol',
-      watch:'[ bekijk video ]', prev:'Vorige', next:'Volgende',
-      'collabs.sub':'Artiesten en makers met wie ik heb samengewerkt',
-      'about.title':'Over mij',
-      'about.p1':'Hoi, ik ben Renzo, een visual artist en visueel verhalenverteller uit de regio Rotterdam.',
-      'about.p2':'Ik ben visual artist binnen de opleiding Immersive Experience aan het Grafisch Lyceum Rotterdam, waar ik geluid, beweging en licht omzet in ervaringen die je kunt voelen. Elk project daar is een kans om te experimenteren, met audio-reactieve visuals, interactieve installaties en real-time graphics die reageren op de muziek en op de mensen in de ruimte.',
-      'about.p3':"Ik vind het geweldig om muziek zichtbaar te maken, verhalen te vertellen met beeld, beweging en geluid, en werk te maken waar mensen mee kunnen spelen. Ik werk met dj's, artiesten en plekken die willen dat hun publiek het geluid voelt.",
-      'about.p4':'Open voor samenwerkingen en projecten. <a href="#contact">Neem contact op &rarr;</a>',
-      'contact.big':'Een track, een event of een ruimte die visuals nodig heeft? Laten we praten.',
-      'contact.sub':'Heb je een vraag? Neem gerust contact met me op via social media of via de website.',
-      'f.name':'Naam*','f.email':'E-mail*','f.msg':'Bericht*','f.send':'Versturen',
-      sending:'Versturen…', sent:'Bedankt! Je bericht is verstuurd.', error:'Er ging iets mis. Probeer het later opnieuw.',
-      'foot.line':'Ideeën, een collab of een project in gedachten? Ik hoor het graag.', 'foot.cta':'[ neem contact op ]', 'foot.like':'Like', info:'Info', readmore:'Lees meer', viewall:'[ bekijk al mijn werk ]', work:'Werk', loading:'wordt geladen',
-      'info.big':'Hoi, ik ben Renzo.\nVisual artist uit de regio Rotterdam en student Immersive Experience aan het GLR. Ik maak werk dat je naar binnen trekt. Met beeld, geluid en licht wil ik dat je even vergeet waar je bent en onderdeel wordt van wat je ziet, in plaats van er alleen naar te kijken. Als het beweegt op muziek, ben ik geïnteresseerd.' }
-  };
-  let LANG='en';
-  try{ const s=localStorage.getItem('rv-lang'); if(s==='nl'||s==='en') LANG=s; }catch(_){}
-  const t=k=>(UI[LANG]&&UI[LANG][k])||UI.en[k]||k;
-  function loc(p){
-    const d=LANG==='nl'&&PROJECTS_NL[p.id];
-    if(!d) return p;
-    return {...p, title:d.title||p.title, subtitle:d.subtitle, intro:d.intro, info:{...p.info,...d.info},
-      chapters:p.chapters.map((c,i)=>{const n=d.chapters[i]||[]; const m=c[2]?{...c[2],caption:n[2]||c[2].caption}:undefined; return [n[0]||c[0], n[1]||c[1], m];}), process:(p.process||[]).map((x,i)=>({...x,caption:(d.process||[])[i]||x.caption}))};
+/* halftone dot field */
+(function(){
+  const c=document.getElementById('dots'),x=c.getContext('2d');
+  let W,H,dpr,mx=-1e4,my=-1e4,t=Math.random()*100,vis=true;
+  const pal=['#7ad7ff','#9fb2ff','#b48cff','#e08cff','#ff7ab6','#ffb38f'];
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener('resize',size);
+  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+  c.parentElement.addEventListener('pointerleave',()=>{mx=my=-1e4;});
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:0}).observe(c);
+  function blob(px,py,cx,cy,rx,ry){const dx=(px-cx)/rx,dy=(py-cy)/ry;return Math.max(0,1-Math.sqrt(dx*dx+dy*dy));}
+  function draw(){
+    if(vis){
+    x.clearRect(0,0,W,H);
+    const step=W<700?9:11, mob=W<700;
+    const buckets=THEME==='prism'?pal.map(()=>new Path2D()):[new Path2D()];
+    for(let py=step/2;py<H;py+=step){
+      for(let px=step/2;px<W;px+=step){
+        const u=px/W,v=py/H;
+        let m=mob? blob(u,v,.5,.22,.7,.16)+blob(u,v,.5,.8,.7,.14)
+                 : blob(u,v,.2+.02*Math.sin(t*.3),.5,.26,.36)+blob(u,v,.8,.46+.03*Math.cos(t*.25),.24,.38)+.55*blob(u,v,.5,.12,.2,.1);
+        if(!mob)m*=Math.max(0,1-1.6*blob(u,v,.5,.47,.3,.3));
+        if(m<=0)continue;
+        const n=Math.sin(u*9+t*.8+Math.sin(v*6-t*.5)*1.6)*.5+Math.sin(v*11-t*.6+Math.cos(u*7+t*.3))*.5;
+        let r=step*.42*Math.min(1,m*1.7)*(.45+.55*(n*.5+.5));
+        const dx=px-mx,dy=py-my,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<140)r=Math.min(step*.5,r+step*.3*(1-d/140));
+        if(r<.6)continue;
+        // quantise like a halftone row (Reboot look)
+        const p=buckets[THEME==='prism'?Math.min(5,Math.max(0,Math.floor((u+v*.25+Math.sin(t*.2)*.1)*6))):0];
+        p.moveTo(px+r,py);p.arc(px,py,r,0,6.2832);
+      }
+    }
+    if(THEME==='prism')buckets.forEach((p,i)=>{x.fillStyle=pal[i];x.fill(p);});
+    else{x.fillStyle=getComputedStyle(document.body).getPropertyValue('--dot');x.fill(buckets[0]);}
+    t+=.012;
+    }
+    if(!reduce)requestAnimationFrame(draw);
   }
-  function setSliced(el,txt){ el.setAttribute('aria-label',txt); el.childNodes[0].nodeValue=txt; el.querySelectorAll('span').forEach(s=>s.textContent=txt); }
+  requestAnimationFrame(draw);
+})();
 
-  /* ---------- projects grid ---------- */
-  const grid=document.getElementById('grid');
-  function renderGrid(){
-    grid.innerHTML=PROJECTS.map(p=>`<a class="card" href="#${p.id}">
-      <div class="media">${p.clip?`<video src="${p.clip}" poster="${p.img||p.poster}" muted loop playsinline preload="metadata"></video>`:`<img src="${p.img}" alt="${p.title}">`}</div>
-      <div class="meta"><span>${(LANG==='nl'&&PROJECTS_NL[p.id]&&PROJECTS_NL[p.id].title||p.title)}</span><span>${p.info.year}</span></div></a>`).join('');
-    // clips play while the mouse is on them, and start over when you leave
-    grid.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video'); if(!v) return;
-      c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));
-      c.addEventListener('mouseleave',()=>{v.pause(); v.currentTime=0; v.load();});
-    });
+/* flying cards */
+(function(){
+  const st=document.getElementById('stage'),N=innerWidth<700?14:24,imgs=14,cards=[];let vis=false;
+  for(let i=0;i<N;i++){const el=document.createElement('div');el.className='card';el.dataset.play='';
+    el.style.backgroundImage=`url(assets/card${(i%imgs)+1}.jpg)`;st.appendChild(el);
+    el.addEventListener('click',()=>document.querySelector('.cta').click());
+    cards.push({el,x:0,y:0,z:-2600+i*(3000/N),rx:0,ry:0,rz:0,sp:0});}
+  function seed(c,first){const a=Math.random()*6.283,rad=.25+Math.random()*.8;c.x=Math.cos(a)*rad;c.y=Math.sin(a)*rad*.75;
+    c.rx=(Math.random()-.5)*50;c.ry=(Math.random()-.5)*70;c.rz=(Math.random()-.5)*40;c.sp=2.2+Math.random()*2;if(!first)c.z=-2600;}
+  cards.forEach(c=>seed(c,true));
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:0}).observe(st.parentElement);
+  function f(){
+    if(vis){const W=innerWidth,H=st.clientHeight;
+      for(const c of cards){c.z+=c.sp*(reduce?0:1);c.ry+=.08;c.rx+=.03;
+        if(c.z>520)seed(c);
+        const o=Math.min(1,(c.z+2600)/700)*Math.min(1,(560-c.z)/260);
+        c.el.style.opacity=o.toFixed(3);
+        c.el.style.transform=`translate3d(${c.x*W*.55}px,${c.y*H*.6}px,${c.z}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg)`;}}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+})();
 
-  }
-
-  /* ---------- one project ---------- */
-  function showProject(p0){
-    const p=loc(p0), i=PROJECTS.indexOf(p0), n=PROJECTS[(i+1)%PROJECTS.length], pr=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length];
-    const fig=m=>m?`<div class="figs"><figure class="${m.tall?'tall':''}"><img src="${m.img}" alt="${m.caption||''}" loading="lazy">${m.caption?`<figcaption>${m.caption}</figcaption>`:''}</figure></div>`:'';
-    document.getElementById('detail').innerHTML=`
-      <div class="p-hero">${p.clip
-        ? `<video id="clip" src="${p.clip}" poster="${p.poster||p.img}" autoplay muted loop playsinline${p.fit?` style="object-fit:${p.fit}"`:''}></video><button class="sound" id="sound" type="button">${t('soundOn')}</button>`
-        : `<img src="${p.img}" alt="${p.title}">`}</div>
-      <h1 class="p-title">${p.title}</h1>
-      <div class="row">
-        <div class="left"><p class="label">${t('info')}</p><p class="mute">${p.subtitle}</p></div>
-        <div class="right"><p>${p.intro}</p>${p.video?`<a class="watch" href="${p.video}" target="_blank" rel="noopener">${t('watch')}</a>`:''}</div>
-      </div>
-      ${p.chapters.map(([h,txt,m])=>`<div class="row"><div class="left"><p class="label">${h}</p></div><div class="right">${txt.split('\n').map(x=>`<p>${x}</p>`).join('')}</div></div>${fig(m)}`).join('')}
-      ${p.process&&p.process.length?`<div class="row"><div class="left"><p class="label">${t('process')}</p></div><div class="right"></div></div>
-      <div class="pgrid">${p.process.map(x=>`<figure>${x.v?`<video src="${x.v}" poster="${x.img}" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${x.img}" alt="${x.caption}" loading="lazy">`}<figcaption>${x.caption}</figcaption></figure>`).join('')}</div>`:''}
-      <div class="row credits">
-        <div class="left"><p class="label">${t('credits')}</p><p class="mute">Renzo Visuals — ${p.info.year}</p></div>
-        <div class="right"><dl>
-          <div><dt>${t('for')}</dt><dd>${p.info.for}</dd></div>
-          <div><dt>${t('with')}</dt><dd>${p.info.with}</dd></div>
-          <div><dt>${t('tools')}</dt><dd>${p.info.tools}</dd></div>
-          <div><dt>${t('role')}</dt><dd>${p.info.role}</dd></div>
-        </dl></div>
-      </div>
-      <div class="pager">
-        <a class="prev" href="#${pr.id}"><small>&larr; ${t('prev')}</small><strong>${(LANG==='nl'&&PROJECTS_NL[pr.id]&&PROJECTS_NL[pr.id].title||pr.title)}</strong></a>
-        <a class="next" href="#${n.id}"><small>${t('next')} &rarr;</small><strong>${(LANG==='nl'&&PROJECTS_NL[n.id]&&PROJECTS_NL[n.id].title||n.title)}</strong></a>
-      </div>`;
-    const v=document.getElementById('clip'), b=document.getElementById('sound');
-    if(v&&b) b.addEventListener('click',()=>{ v.muted=!v.muted; if(!v.muted) v.play().catch(()=>{}); b.textContent=v.muted?t('soundOn'):t('soundOff'); });
-  }
-
-  /* ---------- collabs ---------- */
-  document.getElementById('collab-grid').innerHTML=COLLABS.map(c=>{
-    const initials=c.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    return `<a class="collab" href="${c.link}" target="_blank" rel="noopener" aria-label="${c.name} on Instagram" title="${c.name}">
-      <div class="av">${c.photo?`<img src="${c.photo}" alt="${c.name}">`:initials}</div>
-      <div class="handle">@${c.link.replace(/\/+$/,'').split('/').pop()}</div></a>`;}).join('');
-  const ig=document.getElementById('ig'); if(INSTAGRAM) ig.href=INSTAGRAM; else ig.style.display='none';
-  const sp=document.getElementById('sp'); if(SPOTIFY) sp.href=SPOTIFY; else sp.style.display='none';
-  const ml=document.getElementById('mail'); ml.href='mailto:'+EMAIL; ml.title=EMAIL;
-  if(ABOUT_PHOTO){ const ph=document.getElementById('about-photo'); ph.src=ABOUT_PHOTO; ph.classList.remove('is-logo'); }
-
-  /* ---------- language ---------- */
-  function applyLang(){
-    document.documentElement.lang=LANG;
-    document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
-    document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
-    setSliced(document.getElementById('soon'), t('soon'));
-    document.querySelectorAll('[data-i18n=loading]').forEach(e=>e.textContent=t('loading'));
-    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
-  }
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
-    if(LANG===b.dataset.lang) return;
-    LANG=b.dataset.lang; try{localStorage.setItem('rv-lang',LANG)}catch(_){}
-    applyLang(); route(true);
-  }));
-
-  /* ---------- like button (free Abacus counter, shared by everyone) ---------- */
-  const LIKE_API='https://abacus.jasoncameron.dev', LIKE_KEY='visualsinmotion-renzo/likes';
-  const heart=document.getElementById('heart'), likesEl=document.getElementById('likes');
-  let liked=false; try{liked=localStorage.getItem('rv-liked')==='1'}catch(_){}
-  if(liked) heart.classList.add('liked');
-  const show=n=>{ likesEl.textContent = n>0 ? n : ''; };
-  fetch(`${LIKE_API}/get/${LIKE_KEY}`).then(r=>r.ok?r.json():{value:0}).then(d=>show(d.value||0)).catch(()=>{});
-  heart.addEventListener('click',()=>{
-    heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop');
-    if(liked) return;
-    liked=true; heart.classList.add('liked');
-    try{localStorage.setItem('rv-liked','1')}catch(_){}
-    show((parseInt(likesEl.textContent)||0)+1);
-    fetch(`${LIKE_API}/hit/${LIKE_KEY}`).then(r=>r.json()).then(d=>show(d.value)).catch(()=>{});
-  });
-
-  /* ---------- pages ---------- */
-  const PAGES=['home','projects','service','about','contact'];
-  function route(keep){
-    const h=location.hash.slice(1), proj=PROJECTS.find(p=>p.id===h);
-    let page;
-    if(proj){ showProject(proj); page='detail'; } else if(h==='collabs'){ page='about'; } else page=PAGES.includes(h)?h:'home';
-    document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+page));
-    document.body.classList.toggle('dark',page==='detail');
-    const active=page==='detail'?'projects':page;
-    document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+active));
-    if(h==='collabs') setTimeout(()=>document.getElementById('collabs').scrollIntoView({behavior:'smooth'}),60);
-    else if(!keep) scrollTo(0,0);
-  }
-  /* ---------- home: numbered work list ---------- */
-  const hv=document.getElementById('h-feature-v'), hf=document.getElementById('h-feature');
-  function feature(p){ if(hv.dataset.id===p.id) return; hv.dataset.id=p.id; hv.poster=p.poster||p.img; hv.src=p.clip; hv.play().catch(()=>{}); hf.href='#'+p.id;
-    document.querySelectorAll('.h-list a').forEach(a=>a.classList.toggle('on',a.dataset.id===p.id)); }
-  function renderHome(){
-    document.getElementById('h-list').innerHTML=PROJECTS.map((p,i)=>`<li><a href="#${p.id}" data-id="${p.id}"><span>${String(i+1).padStart(4,'0')}</span><span>${(LANG==='nl'&&PROJECTS_NL[p.id]&&PROJECTS_NL[p.id].title||p.title)}</span></a></li>`).join('')
-      +`<li class="loading"><span>...</span><span data-i18n="loading">${t('loading')}</span></li>`;
-    document.querySelectorAll('.h-list a').forEach(a=>a.addEventListener('mouseenter',()=>feature(PROJECTS.find(p=>p.id===a.dataset.id))));
-    feature(PROJECTS[0]);
-  }
-  /* ---------- sound for the 3 clips (one at a time) ---------- */
-  document.querySelectorAll('.fill').forEach(f=>{
-    const v=f.querySelector('video'), b=f.querySelector('.fill-snd');
-    b.addEventListener('click',()=>{
-      const turnOn=v.muted;
-      document.querySelectorAll('.fill').forEach(o=>{const ov=o.querySelector('video'),ob=o.querySelector('.fill-snd'); ov.muted=true; ob.dataset.i18n='soundOn'; ob.textContent=t('soundOn');});
-      if(turnOn){ v.muted=false; v.currentTime=0; v.play().catch(()=>{}); b.dataset.i18n='soundOff'; b.textContent=t('soundOff'); }
-    });
-  });
-  renderHome(); renderGrid(); applyLang(); route();
-  addEventListener('hashchange',()=>route());
-
-  /* ---------- contact form (Netlify Forms) ---------- */
-  const form=document.getElementById('form'), note=document.getElementById('note');
-  form.addEventListener('submit',async e=>{
-    e.preventDefault(); note.textContent=t('sending');
-    try{
-      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
-      if(!r.ok) throw 0; note.textContent=t('sent'); form.reset();
-    }catch(_){ note.textContent=t('error'); }
-  });
+/* loading bar */
+(function(){const b=document.getElementById('bar'),p=document.getElementById('pct');let done=false;
+  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=true;const target=Math.round((Date.now()-new Date('2026-06-01'))/(new Date('2027-06-01')-new Date('2026-06-01'))*100);
+    const v=Math.max(8,Math.min(96,target));b.style.width=v+'%';let k=0;const id=setInterval(()=>{k++;p.textContent=Math.min(v,Math.round(v*k/40))+'%';if(k>=40)clearInterval(id);},40);}},{threshold:.4}).observe(b);})();
 </script>
 </body>
 </html>
