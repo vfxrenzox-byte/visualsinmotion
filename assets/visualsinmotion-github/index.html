@@ -1,363 +1,66 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="prism">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renzo Visuals — Visuals in motion</title>
-<meta name="description" content="Renzo Visuals: video editing, VFX and visuals for artists, brands and hospitality.">
+<meta name="description" content="Renzo Visuals: video editor and VFX artist from Rotterdam.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://visualsinmotion.netlify.app/">
 <meta property="og:title" content="Renzo Visuals — Visuals in Motion">
 <meta property="og:description" content="Video editing, VFX and visuals by Renzo. Watch the 2026 showreel.">
-<meta property="og:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
+<meta property="og:image" content="https://visualsinmotion.netlify.app/assets/share-2027.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
+<meta name="twitter:image" content="https://visualsinmotion.netlify.app/assets/share-2027.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<style>
-@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"JB Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JB Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-
-:root{--bg:#060608;--fg:#f2f2f5;--mute:#80808c;--line:#1e1e26;--line2:#3a3a48;--grid:rgba(255,255,255,.03);--hdr:rgba(6,6,8,.6);
-  --panel:rgba(10,10,14,.7);--hudc:#7ad7ff;--dot:#fff;--stage:#000;--reelfg:#f2f2f5;--reelmute:#6e6e7a;--cardsh:0 0 40px rgba(150,120,255,.25);
-  --barc:linear-gradient(90deg,#7ad7ff,#b48cff,#ff7ab6);--shim:rgba(180,140,255,.08);--logofx:none;--photofx:none}
-.hero h1{background:linear-gradient(100deg,#fff 0 40%,#7ad7ff 50%,#b48cff 56%,#ff7ab6 62%,#fff 72%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
-.hero h1 .lt{-webkit-text-fill-color:var(--mute)}
-@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
-.cta{background:#fff;color:#060608}
-.pill{background:#fff;color:#060608}
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",system-ui,Arial,sans-serif;font-size:16px;line-height:1.45;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img,video{display:block;max-width:100%}
-.mono{font-family:"JB Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.mute{color:var(--mute)}
-:root{--pad:clamp(16px,3vw,40px)}
-
-/* background grid lines */
-.gridlines{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:calc((100vw - 2*var(--pad))/6) 120px;background-position:var(--pad) 0}
-
-/* header */
-header{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:14px var(--pad);
-  background:var(--hdr);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.01em}
-.brand img{width:30px;height:30px;filter:var(--logofx)}
-nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:13px;font-weight:500}
-nav a{opacity:.75;transition:opacity .2s}
-nav a:hover{opacity:1}
-nav .soon{opacity:.35}
-.hdr-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap}
-
-section{position:relative;z-index:1}
-
-/* HERO */
-.hero{height:100svh;min-height:620px;display:grid;place-items:center;text-align:center;overflow:hidden}
-#dots{position:absolute;inset:0;width:100%;height:100%}
-.hero-c{position:relative;z-index:2;padding:0 20px;max-width:760px}
-.hero h1{font-weight:500;letter-spacing:-.045em;line-height:1.02;font-size:clamp(40px,6.2vw,92px)}
-.hero h1 .lt{display:block;color:var(--mute)}
-.hero p{margin:20px auto 0;max-width:430px;font-size:15px;color:var(--mute)}
-.cta{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:13px 22px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:600;font-size:14px}
-.cta::after{content:"";position:absolute;left:12%;right:12%;bottom:-7px;height:12px;border-radius:50%;filter:blur(9px);z-index:-1;
-  background:linear-gradient(90deg,#7ad7ff,#b48cff,#ff7ab6,#ffd27a,#7ad7ff);background-size:200% 100%;animation:glow 4s linear infinite;opacity:.9}
-@keyframes glow{to{background-position:200% 0}}
-.cta .tri{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-
-/* HUD callouts */
-.hud{position:absolute;z-index:2;color:var(--fg)}
-.hud .box{border:1px solid var(--line2);background:var(--panel);padding:8px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.hud .ttl{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line2);padding-bottom:5px;margin-bottom:6px;color:var(--hudc)}
-.hud .lnk{position:absolute;border-top:1px solid var(--line2)}
-.hud .sq{position:absolute;width:7px;height:7px;border:1px solid var(--fg);background:var(--bg)}
-.hud-a{left:var(--pad);top:22vh}
-.hud-a li{list-style:none;display:flex;gap:10px;padding:3px 0}
-.hud-a li span:first-child{color:var(--mute)}
-.hud-b{right:var(--pad);bottom:17vh;width:250px;text-align:left}
-.hud-b p{font-family:"Inter Tight";text-transform:none;font-size:12.5px;letter-spacing:0;line-height:1.4}
-.hud-c{right:var(--pad);top:15vh;text-align:right}
-.hud-c b{display:block;font-weight:500;font-size:20px;letter-spacing:0;color:var(--fg)}
-.hud-d{left:var(--pad);bottom:17vh}
-
-.worked{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,54px);flex-wrap:wrap;padding:22px var(--pad);border-top:1px solid var(--line)}
-.worked a{font-weight:600;font-size:15px;opacity:.55;transition:opacity .2s}
-.worked a:hover{opacity:1}
-
-/* SHOWREEL stage */
-.reel{height:100svh;min-height:620px;overflow:hidden;perspective:900px;background:var(--stage)}
-.stage3d{position:absolute;inset:0;transform-style:preserve-3d}
-.card{position:absolute;left:50%;top:50%;width:clamp(120px,13vw,200px);aspect-ratio:4/5;margin:calc(clamp(120px,13vw,200px)*-.625) 0 0 calc(clamp(120px,13vw,200px)*-.5);
-  border-radius:4px;background:#111 center/cover;box-shadow:var(--cardsh);will-change:transform,opacity;cursor:pointer}
-.reel-t{position:absolute;inset:0;z-index:3;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;align-content:start;padding:clamp(80px,13vh,140px) var(--pad) 0;color:var(--reelfg)}
-.reel-t h2{font-weight:500;letter-spacing:-.05em;line-height:.95;font-size:clamp(40px,7vw,112px)}
-.reel-t h2:last-child{text-align:right}
-.reel-t em{font-style:normal;color:var(--reelmute)}
-.reel-b{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 var(--pad) 30px;color:var(--reelfg)}
-.reel-b p{max-width:280px;font-size:14px}
-.play{pointer-events:auto;display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
-.play i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--reelfg);color:var(--stage);transition:transform .3s}
-.play:hover i{transform:scale(1.08)}
-.play i::before{content:"";margin-left:4px;border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent}
-
-/* generic section */
-.sec{padding:clamp(80px,12vw,150px) var(--pad)}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:40px}
-.sec-h h2{font-weight:500;letter-spacing:-.04em;font-size:clamp(32px,4.4vw,64px);line-height:1}
-
-/* portfolio loading */
-.load{max-width:none}
-.load p.big{font-size:clamp(48px,8vw,128px);letter-spacing:-.05em;line-height:1;font-weight:500}
-.bar{margin-top:28px;height:2px;background:var(--line);position:relative;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--barc);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-.barl{display:flex;justify-content:space-between;margin-top:8px}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.slot{aspect-ratio:16/10;border:1px dashed var(--line2);display:flex;flex-direction:column;justify-content:space-between;padding:12px;position:relative;overflow:hidden}
-.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--shim) 50%,transparent 70%);background-size:250% 100%;animation:shim 2.6s linear infinite}
-@keyframes shim{from{background-position:150% 0}to{background-position:-100% 0}}
-
-/* info */
-.info{display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:clamp(30px,6vw,100px);align-items:center}
-.ph{position:relative;max-width:380px}
-.ph img{width:100%;filter:var(--photofx);border-radius:2px}
-.ph .tag{position:absolute;left:100%;top:18%;display:flex;align-items:center;gap:0;white-space:nowrap}
-.ph .tag hr{width:clamp(30px,5vw,80px);border:0;border-top:1px solid var(--line2)}
-.ph .tag span{border:1px solid var(--line2);background:var(--panel);padding:5px 8px}
-.ph .corner{position:absolute;width:14px;height:14px;border:1px solid var(--fg)}
-.info .big{font-size:clamp(22px,2.4vw,36px);font-weight:500;letter-spacing:-.035em;line-height:1.12}
-.specs{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:9px 28px;border-top:1px solid var(--line);padding-top:18px}
-.specs dt{color:var(--mute)}
-.specs dd{font-family:"Inter Tight";text-transform:none;letter-spacing:0;font-size:14px}
-
-/* service */
-.soonbox{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--line);padding:22px}
-
-/* footer */
-footer{position:relative;z-index:1;padding:clamp(80px,12vw,150px) var(--pad) 26px;text-align:center}
-footer h2{font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,8vw,128px)}
-footer h2 a{color:var(--mute);transition:color .2s}
-footer h2 a:hover{color:var(--fg)}
-.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
-.socials a{border:1px solid var(--line2);border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;transition:background .2s,color .2s}
-.socials a:hover{background:var(--fg);color:var(--bg)}
-.fbar{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:18px;border-top:1px solid var(--line)}
-.fbar img{width:34px;filter:var(--logofx)}
-
-/* modal */
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1280px);width:100%;margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog video{width:100%;border-radius:4px;background:#000}
-dialog .x{position:absolute;right:0;top:-38px;color:#fff}
-
-@media (max-width:900px){
-  header{grid-template-columns:1fr auto}
-  nav{display:none}
-  .hud-a,.hud-c{display:none}
-  .hud-b{left:var(--pad);right:var(--pad);width:auto;bottom:118px}
-  .hud-d{display:none}
-  .reel-t{grid-template-columns:1fr}
-  .reel-t h2:last-child{text-align:left;margin-top:10px}
-  .load,.info{grid-template-columns:1fr}
-  .ph .tag{display:none}
-  .worked{gap:10px 20px}
-  .worked a{font-size:13px}
-}
-@media (max-width:600px){.hud-b{display:none}.slots{grid-template-columns:1fr}.reel-b{flex-direction:column;align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="gridlines" aria-hidden="true"></div>
-
+<div class="pt" aria-hidden="true"><i></i></div>
 <header>
-  <a class="brand" href="#top"><img src="assets/logo.png" alt="">Renzo</a>
-  <nav>
-    <a href="#showreel">Showreel</a><a href="#portfolio">Portfolio</a><a href="#info">Info</a><a class="soon" href="#service">Service</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="hdr-r"><span class="mono mute" id="clock">RTM --:--</span><a class="pill" href="#contact">Get in touch</a></div>
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Renzo</a>
+  <nav><a href="portfolio.html">Portfolio</a><a href="info.html">Info</a><a href="service.html">Service</a><a href="contact.html">Contact</a></nav>
+  <div class="hdr-r"><span class="mono mute" id="clock"></span><a class="pill" href="contact.html">Get in touch</a><button class="menu-btn">Menu</button></div>
 </header>
-
-<!-- HERO -->
-<section class="hero" id="top">
-  <canvas id="dots" aria-hidden="true"></canvas>
-
-  <div class="hud hud-a mono" aria-hidden="true">
-    <div class="box"><div class="ttl"><span>What I do</span><span>[03]</span></div>
-      <ul><li><span>01</span><span>Video editing</span></li><li><span>02</span><span>VFX &amp; motion</span></li><li><span>03</span><span>Cinematic shoots</span></li></ul></div>
+<section class="hero">
+  <canvas class="blades" data-v="home" aria-hidden="true"></canvas>
+  <div class="wire" aria-hidden="true">
+    <i class="w1"></i><i class="w2"></i><i class="w3"></i>
+    <span class="num n1">27</span><span class="num n2">01</span>
+    <span class="bar b1"></span><span class="bar b2"></span>
   </div>
-  <div class="hud hud-c mono" aria-hidden="true"><span class="mute">Based in</span><b>Rotterdam, NL</b><span class="mute" id="date">--</span></div>
-  <div class="hud hud-d mono" aria-hidden="true"><span class="mute">[ Scroll ]</span><br>Showreel 2026 ↓</div>
-  <div class="hud hud-b mono">
-    <div class="box"><div class="ttl"><span>Not a studio — just me</span><span>×</span></div>
-      <p>I'm Renzo, a visual artist from Rotterdam. I edit, shoot and add VFX to music videos and promos. From idea to final cut, all in one hand.</p></div>
-  </div>
-
+  <div class="hero-mark mono"><b>■./</b><span>Renzo<br><span class="mute">Visuals — 2027</span></span></div>
   <div class="hero-c">
-    <h1>Visuals in motion.</h1>
-    <p>Video editing, VFX and visuals for artists, brands and hospitality.</p>
+    <h1 class="disp">Visuals in motion</h1>
     <button class="cta" data-play><span class="tri"></span>Watch showreel 2026</button>
   </div>
-
-  <div class="worked">
-    <span class="mono mute">Worked with</span>
-    <a href="https://www.instagram.com/dekkapa/" target="_blank" rel="noopener">Dekkapa</a>
-    <a href="https://www.instagram.com/daisyrutherfordart/" target="_blank" rel="noopener">Daisy Rutherford</a>
-  </div>
+  <div class="hud hud-a mono mute">What I do<b>Video editor / VFX</b></div>
+  <div class="hud hud-b mono mute">Based in<b>Rotterdam, NL</b></div>
 </section>
 
-<!-- SHOWREEL -->
-<section class="reel" id="showreel">
+<section class="reel">
   <div class="stage3d" id="stage"></div>
   <div class="reel-t"><h2>Made in 2026.<br><em>Every frame.</em></h2><h2>Now watch it<br><em>(move)</em></h2></div>
   <div class="reel-b">
-    <p class="mono">Showreel 2026 — 1:43<br><span style="opacity:.6">Edit, VFX, colour and sound by Renzo</span></p>
+    <p class="mono">Showreel 2026 — 1:43<br><span class="mute">Edit, VFX, colour and sound by Renzo</span></p>
     <button class="play" data-play><i></i>Play showreel</button>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section class="sec" id="portfolio">
-  <div class="sec-h"><h2>Portfolio</h2><span class="mono mute">[ 2027 ]</span></div>
-  <div class="load">
-    <div>
-      <p class="big">Loading.</p>
-      <div class="bar"><i id="bar"></i></div>
-      <div class="barl mono"><span>Loading 2027</span><span id="pct">0%</span></div>
-    </div>
+<div class="page" style="padding-top:0">
+  <div class="next">
+    <a href="portfolio.html" class="rv"><span class="mono mute">01</span><span>Portfolio</span></a>
+    <a href="info.html" class="rv"><span class="mono mute">02</span><span>Info</span></a>
+    <a href="contact.html" class="rv"><span class="mono mute">03</span><span>Contact</span></a>
   </div>
-</section>
-
-<!-- INFO -->
-<section class="sec" id="info">
-  <div class="sec-h"><h2>Info</h2><span class="mono mute">[ About ]</span></div>
-  <div class="info">
-    <div class="ph">
-      <img src="assets/renzo.jpg" alt="Renzo">
-      <span class="corner" style="left:-6px;top:-6px;border-right:0;border-bottom:0"></span>
-      <span class="corner" style="right:-6px;bottom:-6px;border-left:0;border-top:0"></span>
-      <div class="tag mono"><hr><span>Renzo — Visual artist</span></div>
-    </div>
-    <div>
-      <p class="big">Hey, I'm Renzo. I make work that pulls you in. With visuals, sound and light, I want you to forget where you are for a moment and become part of what you see. If it moves to music, I'm interested.</p>
-      <dl class="specs mono">
-        <dt>Base</dt><dd>Rotterdam, NL</dd>
-        <dt>Study</dt><dd>Immersive Experience, GLR</dd>
-        <dt>Focus</dt><dd>Music videos, promos, VFX</dd>
-      </dl>
-    </div>
+</div>
+<footer>
+  <div class="fbar mono"><span class="mute">©2027 Renzo Visuals</span>
+    <a class="totop mute" href="#top">↑ Top</a>
+    <div class="flinks mute"><a href="https://www.instagram.com/visualsrenzo/" target="_blank" rel="noopener" aria-label="Instagram"><img class="ico" src="assets/icons/instagram.svg" alt="Instagram"></a><a href="https://open.spotify.com/playlist/3C2BYMZhZOqoBwE9WrJDSx" target="_blank" rel="noopener" aria-label="Spotify"><img class="ico" src="assets/icons/spotify.svg" alt="Spotify"></a><a href="mailto:vfxrenzox@gmail.com" aria-label="E-mail"><img class="ico" src="assets/icons/gmail.svg" alt="E-mail"></a></div>
   </div>
-</section>
-
-<!-- SERVICE -->
-<section class="sec" id="service" style="padding-top:0">
-  <div class="soonbox"><h3 style="font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em">Service</h3><span class="mono mute">[ Coming soon ]</span></div>
-</section>
-
-<!-- CONTACT / FOOTER -->
-<footer id="contact">
-  <span class="mono mute">[ Contact ]</span>
-  <h2 style="margin-top:16px">Got a project?<br><a href="mailto:vfxrenzox@gmail.com">Let's talk.</a></h2>
-  <div class="socials">
-    <a href="https://www.instagram.com/visualsrenzo/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://open.spotify.com/playlist/3C2BYMZhZOqoBwE9WrJDSx" target="_blank" rel="noopener">Spotify</a>
-    <a href="mailto:vfxrenzox@gmail.com">E-mail</a>
-  </div>
-  <div class="fbar mono"><span class="mute">©2027 Renzo Visuals</span><img src="assets/logo.png" alt="Renzo Visuals"><span class="mute">visualsinmotion</span></div>
 </footer>
-
-<dialog id="dlg"><button class="x mono" id="close">Close ×</button><video id="vid" src="assets/showreel.mp4" controls playsinline preload="none"></video></dialog>
-
-<script>
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const THEME=document.documentElement.dataset.theme;
-
-/* clock */
-(function(){const c=document.getElementById('clock'),d=document.getElementById('date');
-  function t(){const n=new Date();c.textContent='RTM '+n.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'});
-    d.textContent=n.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Europe/Amsterdam'});}
-  t();setInterval(t,20000);})();
-
-/* video modal */
-(function(){const dl=document.getElementById('dlg'),v=document.getElementById('vid');
-  document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{dl.showModal();v.play().catch(()=>{});}));
-  document.getElementById('close').onclick=()=>dl.close();
-  dl.addEventListener('click',e=>{if(e.target===dl)dl.close();});
-  dl.addEventListener('close',()=>v.pause());})();
-
-/* halftone dot field */
-(function(){
-  const c=document.getElementById('dots'),x=c.getContext('2d');
-  let W,H,dpr,mx=-1e4,my=-1e4,t=Math.random()*100,vis=true;
-  const pal=['#7ad7ff','#9fb2ff','#b48cff','#e08cff','#ff7ab6','#ffb38f'];
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-  size();addEventListener('resize',size);
-  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
-  c.parentElement.addEventListener('pointerleave',()=>{mx=my=-1e4;});
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:0}).observe(c);
-  function blob(px,py,cx,cy,rx,ry){const dx=(px-cx)/rx,dy=(py-cy)/ry;return Math.max(0,1-Math.sqrt(dx*dx+dy*dy));}
-  function draw(){
-    if(vis){
-    x.clearRect(0,0,W,H);
-    const step=W<700?9:11, mob=W<700;
-    const buckets=THEME==='prism'?pal.map(()=>new Path2D()):[new Path2D()];
-    for(let py=step/2;py<H;py+=step){
-      for(let px=step/2;px<W;px+=step){
-        const u=px/W,v=py/H;
-        let m=mob? blob(u,v,.5,.22,.7,.16)+blob(u,v,.5,.8,.7,.14)
-                 : blob(u,v,.2+.02*Math.sin(t*.3),.5,.26,.36)+blob(u,v,.8,.46+.03*Math.cos(t*.25),.24,.38)+.55*blob(u,v,.5,.12,.2,.1);
-        if(!mob)m*=Math.max(0,1-1.6*blob(u,v,.5,.47,.3,.3));
-        if(m<=0)continue;
-        const n=Math.sin(u*9+t*.8+Math.sin(v*6-t*.5)*1.6)*.5+Math.sin(v*11-t*.6+Math.cos(u*7+t*.3))*.5;
-        let r=step*.42*Math.min(1,m*1.7)*(.45+.55*(n*.5+.5));
-        const dx=px-mx,dy=py-my,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<140)r=Math.min(step*.5,r+step*.3*(1-d/140));
-        if(r<.6)continue;
-        // quantise like a halftone row (Reboot look)
-        const p=buckets[THEME==='prism'?Math.min(5,Math.max(0,Math.floor((u+v*.25+Math.sin(t*.2)*.1)*6))):0];
-        p.moveTo(px+r,py);p.arc(px,py,r,0,6.2832);
-      }
-    }
-    if(THEME==='prism')buckets.forEach((p,i)=>{x.fillStyle=pal[i];x.fill(p);});
-    else{x.fillStyle=getComputedStyle(document.body).getPropertyValue('--dot');x.fill(buckets[0]);}
-    t+=.012;
-    }
-    if(!reduce)requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-
-/* flying cards */
-(function(){
-  const st=document.getElementById('stage'),N=innerWidth<700?14:24,imgs=14,cards=[];let vis=false;
-  for(let i=0;i<N;i++){const el=document.createElement('div');el.className='card';el.dataset.play='';
-    el.style.backgroundImage=`url(assets/card${(i%imgs)+1}.jpg)`;st.appendChild(el);
-    el.addEventListener('click',()=>document.querySelector('.cta').click());
-    cards.push({el,x:0,y:0,z:-2600+i*(3000/N),rx:0,ry:0,rz:0,sp:0});}
-  function seed(c,first){const a=Math.random()*6.283,rad=.25+Math.random()*.8;c.x=Math.cos(a)*rad;c.y=Math.sin(a)*rad*.75;
-    c.rx=(Math.random()-.5)*50;c.ry=(Math.random()-.5)*70;c.rz=(Math.random()-.5)*40;c.sp=2.2+Math.random()*2;if(!first)c.z=-2600;}
-  cards.forEach(c=>seed(c,true));
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:0}).observe(st.parentElement);
-  function f(){
-    if(vis){const W=innerWidth,H=st.clientHeight;
-      for(const c of cards){c.z+=c.sp*(reduce?0:1);c.ry+=.08;c.rx+=.03;
-        if(c.z>520)seed(c);
-        const o=Math.min(1,(c.z+2600)/700)*Math.min(1,(560-c.z)/260);
-        c.el.style.opacity=o.toFixed(3);
-        c.el.style.transform=`translate3d(${c.x*W*.55}px,${c.y*H*.6}px,${c.z}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg)`;}}
-    requestAnimationFrame(f);}
-  requestAnimationFrame(f);
-})();
-
-/* loading bar */
-(function(){const b=document.getElementById('bar'),p=document.getElementById('pct');let done=false;
-  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=true;const target=Math.round((Date.now()-new Date('2026-06-01'))/(new Date('2027-06-01')-new Date('2026-06-01'))*100);
-    const v=Math.max(8,Math.min(96,target));b.style.width=v+'%';let k=0;const id=setInterval(()=>{k++;p.textContent=Math.min(v,Math.round(v*k/40))+'%';if(k>=40)clearInterval(id);},40);}},{threshold:.4}).observe(b);})();
-</script>
+<dialog id="dlg"><button class="x mono">Close ×</button><video src="assets/showreel.mp4" controls playsinline preload="none"></video></dialog>
+<script src="site.js"></script>
 </body>
 </html>
