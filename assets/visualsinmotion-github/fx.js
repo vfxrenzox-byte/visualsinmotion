@@ -72,10 +72,10 @@ document.addEventListener('close',e=>{if(e.target.id==='reel'){const v=document.
   const d=document.createElement('div');d.className='cur-dot';d.innerHTML='<span>▶</span>';document.body.appendChild(d);
   H.classList.add('cur');
   let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,s=1,r=0;
-  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.classList.remove('hide')},{passive:true});
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.classList.remove('hide')},{passive:true});
   document.addEventListener('mouseleave',()=>d.classList.add('hide'));
   addEventListener('mousedown',()=>s=.8);addEventListener('mouseup',()=>s=1);
-  (function loop(){const dx=x-cx;cx+=dx*.28;cy+=(y-cy)*.28;r+=dx*.08+(d.classList.contains('link')?1.2:0);
+  (function loop(){const dx=x-cx;cx=x;cy=y;r+=dx*.03+(d.classList.contains('link')?1.2:0);
     d.style.transform=`translate(${cx}px,${cy}px) scale(${s}) rotate(${d.classList.contains('play')?0:r}deg)`;requestAnimationFrame(loop)})();
   document.addEventListener('mouseover',e=>{const t=e.target;
     const play=t.closest('[data-play], .it, .cb-btn');const link=t.closest('a, button, [role="button"], #tl, .tooldetail img');

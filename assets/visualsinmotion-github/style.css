@@ -653,3 +653,10 @@ html:not([data-theme]) .pch h2{color:#7a1a5c}
  .pgrid{grid-template-columns:1fr 1fr}
 }
 .selhead .more{font-size:15px;padding:8px 14px}
+.extras{grid-template-columns:1fr!important}
+
+/* perf: grit as cheap mask instead of live SVG filter */
+.cb-name,.fbig .gt,.nf h1{filter:none!important}
+.cb-name>span,.fbig .gt,.nf h1{-webkit-mask:url(assets/grit.png) 0 0/160px 160px repeat;mask:url(assets/grit.png) 0 0/160px 160px repeat}
+.cb-name>span{backface-visibility:hidden}
+#tl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(17,17,17,.96)!important}
