@@ -88,13 +88,57 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){const pk=document.querySelec
 
 /* ---------- scroll glow text (one global listener) ---------- */
 let glowWords=[];
-function glowUpd(){const lim=innerHeight*.82;glowWords.forEach(w=>w.classList.toggle('lit',w.getBoundingClientRect().top<lim))}
-addEventListener('scroll',glowUpd,{passive:true});addEventListener('resize',glowUpd);
+let glowIO=null;
+function glowUpd(){if(glowIO)glowIO.disconnect();
+  glowIO=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('lit',e.isIntersecting||e.boundingClientRect.top<0)}),{rootMargin:'0px 0px -18% 0px'});
+  glowWords.forEach(w=>glowIO.observe(w))}
 
 /* =========================================================
    per-page setup (runs on load and after every page swap)
    ========================================================= */
+
+/* ---------- footer particles that follow the mouse ---------- */
+function footFx(){
+  const f=document.querySelector('#pg footer');if(!f||f.querySelector('.fx-cv'))return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.createElement('canvas');cv.className='fx-cv';f.prepend(cv);
+  const ctx=cv.getContext('2d');let W=0,Hh=0,dpr=Math.min(devicePixelRatio||1,1.5),on=false,raf=0,ps=[],mx=-999,my=-999,lx=null,ly=null,t=0;
+  const cols=()=>{const cs=getComputedStyle(H);return[cs.getPropertyValue('--c1').trim()||'#b9ec4a',cs.getPropertyValue('--c2').trim()||'#7a1a5c']};
+  let C=cols();
+  function size(){const r=f.getBoundingClientRect();W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function spawn(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.3+Math.random()*1.4;
+    ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.2,l:1,d:.008+Math.random()*.012,r:1.4+Math.random()*2.8,c:Math.random()<.6?0:1})}
+    if(ps.length>260)ps.splice(0,ps.length-260)}
+  function frame(){t++;ctx.clearRect(0,0,W,Hh);
+    if(t%3===0&&mx<-500){spawn(Math.random()*W,Hh*(.3+Math.random()*.6),1)}
+    for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;
+      if(mx>-500){const dx=mx-p.x,dy=my-p.y,dd=dx*dx+dy*dy;if(dd<40000){p.vx+=dx*.0006;p.vy+=dy*.0006}}
+      p.l-=p.d;if(p.l<=0){ps.splice(i,1);continue}}
+    ctx.lineWidth=1;
+    for(let i=0;i<ps.length;i++){const a=ps[i];for(let j=i+1;j<ps.length;j+=2){const b=ps[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<6400){ctx.globalAlpha=(1-d/6400)*Math.min(a.l,b.l)*.7;ctx.strokeStyle=C[a.c];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}
+    for(const p of ps){ctx.globalAlpha=p.l;ctx.fillStyle=C[p.c];ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.l+.4,0,6.283);ctx.fill()}
+    ctx.globalAlpha=1;if(on&&f.isConnected)raf=requestAnimationFrame(frame)}
+  f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+    const d=lx===null?0:Math.hypot(mx-lx,my-ly);spawn(mx,my,Math.min(8,2+d/10|0));lx=mx;ly=my},{passive:true});
+  f.addEventListener('pointerleave',()=>{mx=my=-999;lx=ly=null});
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;C=cols();size();raf=requestAnimationFrame(frame)}else if(!v){on=false;cancelAnimationFrame(raf)}}).observe(f);
+  addEventListener('resize',()=>{if(f.isConnected)size()});
+  H.addEventListener('vr-theme',()=>{C=cols()});
+}
+
+/* ---------- text scramble on nav links ---------- */
+const SCR='!<>-_\\/[]{}=+*^?#01';
+function scramble(a){if(a.dataset.scr==='1')return;const txt=a.dataset.txt||(a.dataset.txt=a.textContent);
+  a.dataset.scr='1';if(!a.style.minWidth){a.style.display='inline-block';a.style.minWidth=a.offsetWidth+'px'}const len=txt.length,st=performance.now(),dur=380;
+  (function f(n){const k=Math.min(1,(n-st)/dur);let o='';
+    for(let i=0;i<len;i++){const ch=txt[i];o+=(ch===' '||i<k*len)?ch:SCR[Math.random()*SCR.length|0]}
+    a.textContent=o;if(k<1)requestAnimationFrame(f);else{a.textContent=txt;a.dataset.scr=''}})(st)}
+function navScr(){document.querySelectorAll('.nav .l a, .nav .r a, .mm-links a').forEach(a=>{
+  if(a.dataset.scrb)return;a.dataset.scrb='1';a.addEventListener('mouseenter',()=>scramble(a))})}
+
 function initPage(){
+  footFx();navScr();
   // hover video previews
   document.querySelectorAll('.it video').forEach(v=>{
     v.removeAttribute('autoplay');v.pause();const it=v.closest('.it');
@@ -139,7 +183,7 @@ function initPage(){
     if(btn)btn.addEventListener('click',e=>{e.stopPropagation();pk.hidden=!pk.hidden});
     pk.addEventListener('click',e=>{const b=e.target.closest('button[data-th]');if(!b)return;e.stopPropagation();
       const th=b.dataset.th;if(th)H.dataset.theme=th;else delete H.dataset.theme;
-      try{localStorage.setItem('vr_theme2',th||'classic')}catch(_){}mark()});
+      try{localStorage.setItem('vr_theme2',th||'classic')}catch(_){}mark();H.dispatchEvent(new Event('vr-theme'))});
   })();
   // mobile menu
   (function(){
