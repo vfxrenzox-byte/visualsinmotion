@@ -2,6 +2,38 @@
 // Pages switch without a full reload (fetch + swap) with a whip cut.
 (function(){
 const H=document.documentElement;
+/* ---------- NL / EN ---------- */
+let LANG='en';try{LANG=localStorage.getItem('vr_lang')||'en'}catch(_){}
+const NL=LANG==='nl';const tr=(en,nl)=>NL?nl:en;H.lang=NL?'nl':'en';
+const DICT={
+ 'Services':'Diensten','🎨 Colours':'🎨 Kleuren','Watch showreel 2026':'Bekijk showreel 2026',
+ "Hey, I'm Renzo.":'Hey, ik ben Renzo.','Video editor and VFX artist from Rotterdam.':'Video editor en VFX-artiest uit Rotterdam.',
+ 'My cuts are sharper than a kitchen knife.':'Mijn cuts zijn scherper dan een koksmes.','Powered by playlists and one more render.':'Draait op playlists en nog één render.',
+ '[ Read More ]':'[ Lees meer ]','Probably rendering something right now':'Waarschijnlijk ben ik nu iets aan het renderen',
+ 'Close':'Sluiten','Loading':'Laden','New work':'Nieuw werk','Trusted by':'Vertrouwd door',
+ "I'm Renzo — video editor and":'Ik ben Renzo — video editor en','VFX artist':'VFX-artiest',
+ "from Rotterdam. Cutting on the beat since day one. I make edits, motion and live visuals. Studying Immersive Experience at Grafisch Lyceum Rotterdam. If it moves to music, I'm interested.":
+   'uit Rotterdam. Ik knip al op de beat sinds dag één. Ik maak edits, motion en live visuals. Ik studeer Immersive Experience aan het Grafisch Lyceum Rotterdam. Als het beweegt op muziek, heb je mijn aandacht.',
+ '[Services]':'[Diensten]','Available for work':'Beschikbaar voor werk',
+ "Two things I'm good at. Three if you count pasta.":'Twee dingen waar ik goed in ben. Drie als je pasta meetelt.',
+ '/ Filming':'/ Filmen',
+ 'I film it, I cut it, I make it move with the music. Same as in the kitchen: prep right and the rest goes fast.':'Ik film het, ik knip het, ik laat het bewegen op de muziek. Net als in de keuken: goed voorbereiden en de rest gaat vanzelf.',
+ 'Filming · Editing · Colour · Reels':'Filmen · Editen · Kleur · Reels',
+ 'The stuff that makes people rewind. After Effects for the clean work, TouchDesigner when it needs to react to sound.':'Het spul waardoor mensen terugspoelen. After Effects voor het strakke werk, TouchDesigner als het moet reageren op geluid.',
+ 'Got something in mind?':'Iets in gedachten?','Send it.':'Stuur het.','I reply faster than my renders.':'Ik reageer sneller dan mijn renders.',
+ 'Render failed.':'Render mislukt.',"This page doesn't exist. Maybe it's still rendering.":'Deze pagina bestaat niet. Misschien is hij nog aan het renderen.',
+ 'Back to the site':'Terug naar de site'
+};
+function i18n(root){if(!NL||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const todo=[];
+  while(n=w.nextNode())todo.push(n);
+  todo.forEach(n=>{const s=n.nodeValue,k=s.trim();if(!k)return;const v=DICT[k];if(v)n.nodeValue=s.replace(k,v)});
+  if(document.title.startsWith('Services'))document.title=document.title.replace('Services','Diensten')}
+function langBtns(){const mk=()=>{const b=document.createElement('button');b.type='button';b.className='lng';b.textContent=NL?'EN':'NL';
+    b.title=NL?'Switch to English':'Naar Nederlands';b.addEventListener('click',e=>{e.stopPropagation();try{localStorage.setItem('vr_lang',NL?'en':'nl')}catch(_){}location.reload()});return b};
+  const thm=document.querySelector('.nav .thm');if(thm&&!thm.parentNode.querySelector('.lng'))thm.before(mk());
+  const row=document.querySelector('.mm-row');if(row&&!row.querySelector('.lng'))row.appendChild(mk())}
+
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isHome=p=>/(^|\/)(index\.html)?$/.test(p||location.pathname);
 
@@ -30,29 +62,61 @@ const isHome=p=>/(^|\/)(index\.html)?$/.test(p||location.pathname);
   tl.addEventListener('click',e=>{const f=e.clientX/tl.clientWidth;scrollTo({top:f*(H.scrollHeight-innerHeight),behavior:'smooth'})});
 })();
 
+/* ---------- tab title when you leave ---------- */
+(function(){let keep=document.title,tm=0;const msgs=NL?['Kom terug, nog aan het renderen…','De pasta wordt koud 🍝']:['Come back, still rendering…','The pasta is getting cold 🍝'];
+  document.addEventListener('visibilitychange',()=>{clearInterval(tm);
+    if(document.hidden){keep=document.title;let i=0;document.title=msgs[0];tm=setInterval(()=>{i^=1;document.title=msgs[i]},2500)}
+    else document.title=keep})})();
+
+/* ---------- back to top (spinning logo) ---------- */
+(function(){const b=document.createElement('button');b.className='totop';b.type='button';b.setAttribute('aria-label','Back to top');
+  b.innerHTML='<img src="assets/logo-lime.png" alt="">';document.body.appendChild(b);let footVis=false,io=null;
+  const upd=()=>b.classList.toggle('show',scrollY>innerHeight*.7&&scrollY+innerHeight<H.scrollHeight-170);
+  const watch=()=>upd();
+  addEventListener('scroll',upd,{passive:true});window.__topWatch=watch;watch();
+  b.addEventListener('click',()=>{b.classList.add('spin');scrollTo({top:0,behavior:'smooth'});setTimeout(()=>b.classList.remove('spin'),900)})})();
+
+
+/* ---------- favicon follows the colour theme ---------- */
+(function(){const img=new Image();img.src='assets/favicon.png';
+  const hex=c=>{c=c.trim();if(c[0]==='#'){if(c.length===4)c='#'+[...c.slice(1)].map(x=>x+x).join('');return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))}
+    const m=c.match(/\d+/g);return m?m.slice(0,3).map(Number):[185,236,74]};
+  function paint(){if(!img.complete||!img.naturalWidth)return;const th=H.dataset.theme||'';
+    let link=document.querySelector('link[rel="icon"]');if(!link){link=document.createElement('link');link.rel='icon';document.head.appendChild(link)}
+    if(!th||th==='dark'){link.href='assets/favicon.png';return}
+    const cs=getComputedStyle(H),A=hex(cs.getPropertyValue('--c1')),B=hex(cs.getPropertyValue('--c2'));
+    const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(img,0,0,64,64);
+    const d=x.getImageData(0,0,64,64),p=d.data;
+    for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b);if(mx<40)continue;const k=mx/255;
+      const col=(g>=r&&g>=b)?A:(r>g&&b>g)?B:null;if(!col)continue;p[i]=col[0]*k;p[i+1]=col[1]*k;p[i+2]=col[2]*k}
+    x.putImageData(d,0,0);link.href=c.toDataURL('image/png')}
+  img.onload=paint;H.addEventListener('vr-theme',()=>requestAnimationFrame(paint))})();
+
 /* ---------- live Rotterdam time ---------- */
 (function(){
   const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hour:'2-digit',minute:'2-digit'});
   const t=()=>{const now=fmt.format(new Date());
-    document.querySelectorAll('.ltime').forEach(e=>e.textContent=`It's ${now} in Rotterdam`);
-    document.querySelectorAll('.ltime-s').forEach(e=>e.textContent=now)};
+    document.querySelectorAll('.ltime').forEach(e=>e.textContent=(NL?`Het is ${now} in Rotterdam`:`It's ${now} in Rotterdam`));
+    document.querySelectorAll('.ltime-s').forEach(e=>e.textContent=now);
+    const h=+now.slice(0,2),g=h<5?tr('Late night editing?','Nachtje editen?'):h<12?tr('Good morning','Goedemorgen'):h<18?tr('Good afternoon','Goedemiddag'):h<23?tr('Good evening','Goedenavond'):tr("Kitchen's closed",'Keuken is dicht');
+    document.querySelectorAll('.greet').forEach(e=>e.textContent=' · '+g)};
   window.__clock=t;t();setInterval(t,15000);
 })();
 
 /* ---------- lightbox (delegated) ---------- */
 (function(){
-  const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt=""><span class="lbx">Close ✕</span>';document.body.appendChild(lb);
+  const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt=""><span class="lbx">'+tr('Close ✕','Sluiten ✕')+'</span>';document.body.appendChild(lb);
   const im=lb.querySelector('img');const close=()=>lb.classList.remove('open');
   document.addEventListener('click',e=>{const t=e.target.closest('.tooldetail img');if(t){im.src=t.src;lb.classList.add('open')}});
   lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 
 /* ---------- copy-email toast ---------- */
-const toast=document.createElement('div');toast.className='toast';toast.textContent='Copied! ✓  vfxrenzox@gmail.com';document.body.appendChild(toast);let toastTm;
+const toast=document.createElement('div');toast.className='toast';toast.textContent=tr('Copied! ✓','Gekopieerd! ✓')+'  vfxrenzox@gmail.com';document.body.appendChild(toast);let toastTm;
 document.addEventListener('click',e=>{
   const el=e.target.closest('.fsub, .copydc');if(!el)return;e.preventDefault();
   const dc=el.classList.contains('copydc');const mail=dc?el.dataset.copy:'vfxrenzox@gmail.com';
-  toast.textContent=dc?'Copied! ✓  Discord: '+mail:'Copied! ✓  '+mail;
+  toast.textContent=tr('Copied! ✓','Gekopieerd! ✓')+(dc?'  Discord: ':'  ')+mail;
   const done=()=>{toast.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>toast.classList.remove('show'),1800)};
   (navigator.clipboard?navigator.clipboard.writeText(mail):Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=mail;document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove();done()});
 });
@@ -138,7 +202,7 @@ function navScr(){document.querySelectorAll('.nav .l a, .nav .r a, .mm-links a')
   if(a.dataset.scrb)return;a.dataset.scrb='1';a.addEventListener('mouseenter',()=>scramble(a))})}
 
 function initPage(){
-  footFx();navScr();
+  i18n(document.getElementById('pg'));langBtns();footFx();navScr();
   // hover video previews
   document.querySelectorAll('.it video').forEach(v=>{
     v.removeAttribute('autoplay');v.pause();const it=v.closest('.it');
@@ -163,16 +227,16 @@ function initPage(){
   (function(){
     const box=document.querySelector('.tooldetail');if(!box)return;
     const T={
-      ae:{n:'After Effects',what:'Adobe software for motion graphics and VFX. You build animations in layers on a timeline and add effects, tracking and compositing.',
-          how:'I use it for titles, transitions, motion design and VFX shots. Everything that moves on top of a video.',img:'assets/ae-balls.jpg',cap:'Example: 3D balls animation, inside After Effects'},
-      td:{n:'TouchDesigner',what:'Node-based software for real-time visuals. You connect boxes (nodes) together, and the image reacts live to music, a camera or sensors.',
-          how:'I use it for audio-reactive visuals and interactive installations, like hand tracking and projections.',img:'assets/earth.jpg',cap:'Example: Earth, an interactive space scene'}
+      ae:{n:'After Effects',what:tr('Adobe software for motion graphics and VFX. You build animations in layers on a timeline and add effects, tracking and compositing.','Software van Adobe voor motion graphics en VFX. Je bouwt animaties in lagen op een tijdlijn en voegt effecten, tracking en compositing toe.'),
+          how:tr('I use it for titles, transitions, motion design and VFX shots. Everything that moves on top of a video.','Ik gebruik het voor titels, overgangen, motion design en VFX-shots. Alles wat bovenop een video beweegt.'),img:'assets/ae-balls.jpg',cap:tr('Example: 3D balls animation, inside After Effects','Voorbeeld: animatie met 3D-ballen, in After Effects')},
+      td:{n:'TouchDesigner',what:tr('Node-based software for real-time visuals. You connect boxes (nodes) together, and the image reacts live to music, a camera or sensors.','Software met nodes voor realtime visuals. Je verbindt blokjes (nodes) met elkaar, en het beeld reageert live op muziek, een camera of sensoren.'),
+          how:tr('I use it for audio-reactive visuals and interactive installations, like hand tracking and projections.','Ik gebruik het voor visuals die reageren op geluid en interactieve installaties, zoals hand tracking en projecties.'),img:'assets/earth.jpg',cap:tr('Example: Earth, an interactive space scene','Voorbeeld: Earth, een interactieve ruimtescène')}
     };
     const lis=document.querySelectorAll('.toolrow li[data-tool]');
     function show(li){const d=T[li.dataset.tool];if(!d)return;
       if(li.classList.contains('on')){li.classList.remove('on');box.hidden=true;return}
       lis.forEach(x=>x.classList.toggle('on',x===li));
-      box.innerHTML=`<figure><img src="${d.img}" alt=""><figcaption>${d.cap}</figcaption></figure><div><span class="k">What it is</span><h4>${d.n}</h4><p>${d.what}</p><span class="k">How I use it</span><p>${d.how}</p></div>`;
+      box.innerHTML=`<figure><img src="${d.img}" alt=""><figcaption>${d.cap}</figcaption></figure><div><span class="k">${tr('What it is','Wat het is')}</span><h4>${d.n}</h4><p>${d.what}</p><span class="k">${tr('How I use it','Hoe ik het gebruik')}</span><p>${d.how}</p></div>`;
       box.hidden=false;box.style.animation='none';box.offsetHeight;box.style.animation='';}
     lis.forEach(li=>{li.addEventListener('click',()=>show(li));li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li)}})});
   })();
@@ -201,8 +265,8 @@ function initPage(){
     walk(p);glowWords=[...p.querySelectorAll('.w')];glowUpd();
   })();
   // copy-mail look
-  document.querySelectorAll('.fsub').forEach(el=>{el.classList.add('copymail');el.title='Click to copy'});
-  window.__clock&&window.__clock();
+  document.querySelectorAll('.fsub').forEach(el=>{el.classList.add('copymail');el.title=tr('Click to copy','Klik om te kopiëren')});
+  window.__clock&&window.__clock();window.__topWatch&&window.__topWatch();
 }
 initPage();
 
