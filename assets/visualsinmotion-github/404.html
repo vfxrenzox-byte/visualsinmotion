@@ -2,52 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renzo Visuals — Under construction</title>
-<meta name="description" content="Renzo Visuals: video editor and VFX artist from Rotterdam. A new site is on its way.">
-<meta property="og:title" content="Renzo Visuals — Under construction">
-<meta property="og:image" content="https://visualsinmotion.netlify.app/assets/share-2027.jpg">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<style>
-@font-face{font-family:"Inter Tight";font-weight:500;src:url(/fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Zetta";font-weight:200;src:url(/fonts/lexend-zetta-latin-200-normal.woff2) format("woff2")}
-@font-face{font-family:"JB Mono";font-weight:400;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{background:#fff;color:#0b0b0b;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:26px}
-img{width:96px;height:96px}
-h1{font-family:"Zetta",sans-serif;font-weight:200;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(22px,4vw,44px);line-height:1.2}
-.m{font-family:"JB Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8d8d8a}
-.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.links a{color:#0b0b0b;text-decoration:none;border:1px solid #d4d4d0;border-radius:99px;padding:9px 18px;font-size:14px}
-.links a:hover{background:#0b0b0b;color:#fff}
-.cta{display:inline-flex;align-items:center;gap:11px;padding:15px 26px;border-radius:99px;border:0;background:#0b0b0b;color:#fff;font:600 14px "Inter Tight",sans-serif;cursor:pointer;transition:transform .3s}
-.cta:hover{transform:scale(1.04)}
-.tri{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1280px);width:100%;margin:auto;overflow:visible}
-dialog::backdrop{background:rgba(255,255,255,.94)}
-dialog video{width:100%;border-radius:4px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.2)}
-.x{position:absolute;right:0;top:-38px;border:0;background:none;font:400 11px "JB Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:#0b0b0b}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Render failed — Visuals Renzo</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/style.css?v=57">
 </head>
-<body>
-  <img src="/assets/logo.png" alt="Renzo Visuals">
-  <p class="m">[ Renzo Visuals ]</p>
-  <h1>Under construction</h1>
-  <p class="m">Something new is cooking. Back soon.</p>
-  <button class="cta" id="play"><span class="tri"></span>Watch my 2026 showreel</button>
-  <div class="links">
-    <a href="https://www.instagram.com/visualsrenzo/" target="_blank" rel="noopener">Instagram</a>
-    <a href="mailto:vfxrenzox@gmail.com">E-mail</a>
-  </div>
-<dialog id="dlg"><button class="x" id="close">Close ×</button><video id="vid" src="/assets/showreel.mp4" controls playsinline preload="none"></video></dialog>
-<script>
-const d=document.getElementById('dlg'),v=document.getElementById('vid');
-document.getElementById('play').onclick=()=>{d.showModal();v.play().catch(()=>{});};
-document.getElementById('close').onclick=()=>d.close();
-d.addEventListener('click',e=>{if(e.target===d)d.close();});
-d.addEventListener('close',()=>v.pause());
-</script>
+<body class="p404">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grit" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 16.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<main class="nf">
+  <div class="grain"></div>
+  <span class="nf-code">404</span>
+  <img class="nf-logo" src="/assets/logo-lime.png" alt="Visuals Renzo">
+  <h1>Render failed.</h1>
+  <p>This page doesn't exist. Maybe it's still rendering.</p>
+  <a class="cb-btn nf-btn" href="/index.html"><span class="pl">◀</span> Back to the site</a>
+</main>
+<script src="/fx.js?v=57"></script>
 </body>
 </html>
