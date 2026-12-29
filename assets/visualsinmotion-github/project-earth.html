@@ -17,8 +17,8 @@
 <meta name="twitter:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=87">
-<script>(function(){try{var h=document.documentElement,s=sessionStorage,r=matchMedia('(prefers-reduced-motion: reduce)').matches;var t=localStorage.getItem('vr_theme2');if(t===null)t='dark';if(t&&t!=='classic')h.dataset.theme=t;if(r)return;if(s.getItem('vr_nav')==='1'){h.classList.add('flare');s.removeItem('vr_nav')}if(s.getItem('vr_intro')!=='1')h.classList.add('vr-in');}catch(e){}})()</script>
+<link rel="stylesheet" href="style.css?v=91">
+<script>(function(){try{var h=document.documentElement,s=sessionStorage,r=matchMedia('(prefers-reduced-motion: reduce)').matches;var t=localStorage.getItem('vr_theme3');if(t===null)t='haze';if(t&&t!=='classic')h.dataset.theme=t;if(r)return;if(s.getItem('vr_nav')==='1'){h.classList.add('flare');s.removeItem('vr_nav')}if(s.getItem('vr_intro')!=='1')h.classList.add('vr-in');}catch(e){}})()</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grit" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 16.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
@@ -33,6 +33,7 @@
 </div>
 <div class="thpick" hidden>
   <span class="thl">Colours</span>
+  <button data-th="haze" title="Haze"><i style="--a:#ece6f3;--b:#7d5cff"></i><em>Haze</em></button>
   <button data-th="dark" title="Classic"><i style="--a:#0b0b0b;--b:#c8ec4a"></i><em>Classic</em></button>
   <button data-th="" title="Light"><i style="--a:#fff;--b:#c8ec4a"></i><em>Light</em></button>
   <button data-th="plum" title="Plum"><i style="--a:#2b0a26;--b:#d7ff3a"></i><em>Plum</em></button>
@@ -64,7 +65,7 @@
   <div class="pj-row"><div class="pj-l"><span class="cap"><span class="l-en">Technology</span><span class="l-nl">Gebruikte technologie</span></span></div><div class="pj-r"><div class="l-en"><p>Everything runs live in TouchDesigner. I made the earth texture myself with noise, ramps and a lookup instead of using a map from the internet. The globe is 8,000 small spheres. I placed them with a Fibonacci sphere in Python so they&#x27;re spread evenly, and each one gets its colour from the texture. The sun and moon have their own lights. A webcam tracks your hand: a swipe turns the earth and a wave starts a meteor shower.</p></div><div class="l-nl"><p>Alles draait live in TouchDesigner. De aardetextuur heb ik zelf gemaakt met noise, ramps en een lookup, in plaats van een kaart van internet te gebruiken. De wereldbol bestaat uit 8.000 kleine bolletjes. Die heb ik met een Fibonacci-bol in Python geplaatst, zodat ze gelijkmatig verdeeld zijn, en elk bolletje krijgt zijn kleur uit de textuur. De zon en de maan hebben hun eigen licht. Een webcam volgt je hand: met een veeg draait de aarde en met een zwaai start een meteorenregen.</p></div></div></div>
   <div class="pj-row"><div class="pj-l"><span class="cap"><span class="l-en">Challenges</span><span class="l-nl">Uitdagingen</span></span></div><div class="pj-r"><div class="l-en"><p>At first there was a visible seam on the globe where the texture met itself. I fixed that by shifting and masking the noise. The dots also bunched up at the top and bottom, which I solved with the Fibonacci sphere. The webcam first reacted to my whole body, so I changed it to only follow hand movement. I also tried adding a full timeline with a story, but it didn&#x27;t feel like my own work, so I took it out and kept it simple.</p></div><div class="l-nl"><p>In het begin zat er een zichtbare naad op de wereldbol, waar de textuur op zichzelf aansloot. Dat heb ik opgelost door de noise te verschuiven en te maskeren. De puntjes klonterden ook samen aan de boven- en onderkant, wat ik oploste met de Fibonacci-bol. De webcam reageerde eerst op mijn hele lichaam, dus ik heb het aangepast zodat hij alleen handbewegingen volgt. Ik heb ook een complete tijdlijn met een verhaal geprobeerd, maar dat voelde niet als mijn eigen werk, dus ik heb het eruit gehaald en het simpel gehouden.</p></div></div></div>
   <div class="pj-row pj-cred"><div class="pj-l"><span class="cap">Credits</span><p class="pj-sub">Renzo Visuals — 2026</p></div><div class="pj-r"><dl><div><dt><span class="l-en">Client</span><span class="l-nl">Opdrachtgever</span></dt><dd><span class="l-en">Personal project</span><span class="l-nl">Eigen project</span></dd></div><div><dt><span class="l-en">With</span><span class="l-nl">Met</span></dt><dd><span>Solo</span></dd></div><div><dt>Tools</dt><dd><span>TouchDesigner, Python, webcam</span></dd></div><div><dt><span class="l-en">Role</span><span class="l-nl">Rol</span></dt><dd><span class="l-en">Concept, design and development</span><span class="l-nl">Concept, ontwerp en ontwikkeling</span></dd></div></dl></div></div>
-  <div class="pj-pager"><a href="project-cd.html"><small><span class="l-en">← Previous</span><span class="l-nl">← Vorige</span></small><b>Audio-reactive CD</b></a><a href="project-ioa.html" class="nx"><small><span class="l-en">Next →</span><span class="l-nl">Volgende →</span></small><b>Illusion of Animation</b></a></div>
+  <div class="pj-pager"><a href="project-cd.html"><small><span class="l-en">← Previous</span><span class="l-nl">← Vorige</span></small><b>Audio-reactive CD</b></a><a href="project-painting.html" class="nx"><small><span class="l-en">Next →</span><span class="l-nl">Volgende →</span></small><b>Painting</b></a></div>
 </section>
 <footer>
   <div class="frow sm">
@@ -88,6 +89,6 @@
 <dialog id="reel"><video id="reelVid" src="assets/showreel.mp4" controls playsinline preload="none"></video><button id="reelX">Close</button></dialog>
 </div>
 <div id="tl" aria-hidden="true"><div class="tlr"></div><div class="tlp"><span class="tc">00:00:00:00</span></div></div>
-<script src="fx.js?v=87"></script>
+<script src="fx.js?v=91"></script>
 </body>
 </html>

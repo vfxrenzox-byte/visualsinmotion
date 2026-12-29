@@ -17,8 +17,8 @@
 <meta name="twitter:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=87">
-<script>(function(){try{var h=document.documentElement,s=sessionStorage,r=matchMedia('(prefers-reduced-motion: reduce)').matches;var t=localStorage.getItem('vr_theme2');if(t===null)t='dark';if(t&&t!=='classic')h.dataset.theme=t;if(r)return;if(s.getItem('vr_nav')==='1'){h.classList.add('flare');s.removeItem('vr_nav')}if(s.getItem('vr_intro')!=='1')h.classList.add('vr-in');}catch(e){}})()</script>
+<link rel="stylesheet" href="style.css?v=91">
+<script>(function(){try{var h=document.documentElement,s=sessionStorage,r=matchMedia('(prefers-reduced-motion: reduce)').matches;var t=localStorage.getItem('vr_theme3');if(t===null)t='haze';if(t&&t!=='classic')h.dataset.theme=t;if(r)return;if(s.getItem('vr_nav')==='1'){h.classList.add('flare');s.removeItem('vr_nav')}if(s.getItem('vr_intro')!=='1')h.classList.add('vr-in');}catch(e){}})()</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grit" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 16.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
@@ -33,6 +33,7 @@
 </div>
 <div class="thpick" hidden>
   <span class="thl">Colours</span>
+  <button data-th="haze" title="Haze"><i style="--a:#ece6f3;--b:#7d5cff"></i><em>Haze</em></button>
   <button data-th="dark" title="Classic"><i style="--a:#0b0b0b;--b:#c8ec4a"></i><em>Classic</em></button>
   <button data-th="" title="Light"><i style="--a:#fff;--b:#c8ec4a"></i><em>Light</em></button>
   <button data-th="plum" title="Plum"><i style="--a:#2b0a26;--b:#d7ff3a"></i><em>Plum</em></button>
@@ -79,7 +80,7 @@
     <figure class="sv"><img src="assets/pj/ioa-p8.jpg" alt="" loading="lazy"><figcaption><span class="l-en">Working in After Effects.</span><span class="l-nl">Aan het werk in After Effects.</span></figcaption></figure>
   </div>
   <div class="pj-row pj-cred"><div class="pj-l"><span class="cap">Credits</span><p class="pj-sub">Renzo Visuals — 2026</p></div><div class="pj-r"><dl><div><dt><span class="l-en">Client</span><span class="l-nl">Opdrachtgever</span></dt><dd><span>Grafisch Lyceum Rotterdam</span></dd></div><div><dt><span class="l-en">With</span><span class="l-nl">Met</span></dt><dd><span>Solo</span></dd></div><div><dt>Tools</dt><dd><span>Adobe After Effects</span></dd></div><div><dt><span class="l-en">Role</span><span class="l-nl">Rol</span></dt><dd><span class="l-en">Idea, animation and sound</span><span class="l-nl">Idee, animatie en geluid</span></dd></div></dl></div></div>
-  <div class="pj-pager"><a href="project-earth.html"><small><span class="l-en">← Previous</span><span class="l-nl">← Vorige</span></small><b>Earth</b></a><a href="project-cd.html" class="nx"><small><span class="l-en">Next →</span><span class="l-nl">Volgende →</span></small><b>Audio-reactive CD</b></a></div>
+  <div class="pj-pager"><a href="project-painting.html"><small><span class="l-en">← Previous</span><span class="l-nl">← Vorige</span></small><b>Painting</b></a><a href="project-cd.html" class="nx"><small><span class="l-en">Next →</span><span class="l-nl">Volgende →</span></small><b>Audio-reactive CD</b></a></div>
 </section>
 <footer>
   <div class="frow sm">
@@ -103,6 +104,6 @@
 <dialog id="reel"><video id="reelVid" src="assets/showreel.mp4" controls playsinline preload="none"></video><button id="reelX">Close</button></dialog>
 </div>
 <div id="tl" aria-hidden="true"><div class="tlr"></div><div class="tlp"><span class="tc">00:00:00:00</span></div></div>
-<script src="fx.js?v=87"></script>
+<script src="fx.js?v=91"></script>
 </body>
 </html>

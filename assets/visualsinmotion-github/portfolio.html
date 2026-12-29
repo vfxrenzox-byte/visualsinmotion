@@ -17,8 +17,8 @@
 <meta name="twitter:image" content="https://visualsinmotion.netlify.app/assets/share.jpg">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=87">
-<script>(function(){try{var h=document.documentElement,s=sessionStorage,r=matchMedia('(prefers-reduced-motion: reduce)').matches;var t=localStorage.getItem('vr_theme2');if(t===null)t='dark';if(t&&t!=='classic')h.dataset.theme=t;if(r)return;if(s.getItem('vr_nav')==='1'){h.classList.add('flare');s.removeItem('vr_nav')}if(s.getItem('vr_intro')!=='1')h.classList.add('vr-in');}catch(e){}})()</script>
+<link rel="stylesheet" href="style.css?v=91">
+<script>(function(){try{var h=document.documentElement,s=sessionStorage,r=matchMedia('(prefers-reduced-motion: reduce)').matches;var t=localStorage.getItem('vr_theme3');if(t===null)t='haze';if(t&&t!=='classic')h.dataset.theme=t;if(r)return;if(s.getItem('vr_nav')==='1'){h.classList.add('flare');s.removeItem('vr_nav')}if(s.getItem('vr_intro')!=='1')h.classList.add('vr-in');}catch(e){}})()</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grit" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 16.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
@@ -33,6 +33,7 @@
 </div>
 <div class="thpick" hidden>
   <span class="thl">Colours</span>
+  <button data-th="haze" title="Haze"><i style="--a:#ece6f3;--b:#7d5cff"></i><em>Haze</em></button>
   <button data-th="dark" title="Classic"><i style="--a:#0b0b0b;--b:#c8ec4a"></i><em>Classic</em></button>
   <button data-th="" title="Light"><i style="--a:#fff;--b:#c8ec4a"></i><em>Light</em></button>
   <button data-th="plum" title="Plum"><i style="--a:#2b0a26;--b:#d7ff3a"></i><em>Plum</em></button>
@@ -56,10 +57,29 @@
 <section class="page calmpage">
   <a class="goback" href="index.html"><span class="ga">←</span><span class="l-en">Back</span><span class="l-nl">Terug</span></a>
   <div class="ph-h"><h1 class="ph-t">Work</h1></div>
+  <div class="wview"><button type="button" data-v="slide" class="on">Slide</button><span>/</span><button type="button" data-v="grid">Grid</button></div>
+  <div class="wslide" aria-label="Work"><div class="wtrack">
+      <a class="wcard" href="project-ioa.html" draggable="false"><span class="wlab">ILLSN ANMTN</span><span class="wimg"><img src="assets/pj/ioa.jpg" alt="Illusion of Animation" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-cd.html" draggable="false"><span class="wlab">AUDIO CD</span><span class="wimg"><img src="assets/pj/cd.jpg" alt="Audio-reactive CD" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-earth.html" draggable="false"><span class="wlab">EARTH</span><span class="wimg"><img src="assets/pj/earth.jpg" alt="Earth" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-painting.html" draggable="false"><span class="wlab">PNTNG</span><span class="wimg"><img src="assets/pj/painting.jpg" alt="Painting" draggable="false" loading="lazy"></span></a>
+      <div class="wcard wcload"><span class="wlab">LDNG 27</span><span class="wimg"><span>Loading 2027</span></span></div>
+      <a class="wcard" href="project-ioa.html" draggable="false"><span class="wlab">ILLSN ANMTN</span><span class="wimg"><img src="assets/pj/ioa.jpg" alt="Illusion of Animation" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-cd.html" draggable="false"><span class="wlab">AUDIO CD</span><span class="wimg"><img src="assets/pj/cd.jpg" alt="Audio-reactive CD" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-earth.html" draggable="false"><span class="wlab">EARTH</span><span class="wimg"><img src="assets/pj/earth.jpg" alt="Earth" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-painting.html" draggable="false"><span class="wlab">PNTNG</span><span class="wimg"><img src="assets/pj/painting.jpg" alt="Painting" draggable="false" loading="lazy"></span></a>
+      <div class="wcard wcload"><span class="wlab">LDNG 27</span><span class="wimg"><span>Loading 2027</span></span></div>
+      <a class="wcard" href="project-ioa.html" draggable="false"><span class="wlab">ILLSN ANMTN</span><span class="wimg"><img src="assets/pj/ioa.jpg" alt="Illusion of Animation" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-cd.html" draggable="false"><span class="wlab">AUDIO CD</span><span class="wimg"><img src="assets/pj/cd.jpg" alt="Audio-reactive CD" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-earth.html" draggable="false"><span class="wlab">EARTH</span><span class="wimg"><img src="assets/pj/earth.jpg" alt="Earth" draggable="false" loading="lazy"></span></a>
+      <a class="wcard" href="project-painting.html" draggable="false"><span class="wlab">PNTNG</span><span class="wimg"><img src="assets/pj/painting.jpg" alt="Painting" draggable="false" loading="lazy"></span></a>
+      <div class="wcard wcload"><span class="wlab">LDNG 27</span><span class="wimg"><span>Loading 2027</span></span></div>
+  </div><p class="wslide-hint">drag to explore</p></div>
   <div class="pgrid2">
     <a class="pcard" href="project-ioa.html"><span class="pcimg"><img src="assets/pj/ioa.jpg" alt="Illusion of Animation" loading="lazy"></span><span class="pcmeta"><span>Illusion of Animation</span><span>2026</span></span></a>
     <a class="pcard" href="project-cd.html"><span class="pcimg"><img src="assets/pj/cd.jpg" alt="Audio-reactive CD" loading="lazy"></span><span class="pcmeta"><span>Audio-reactive CD</span><span>2026</span></span></a>
     <a class="pcard" href="project-earth.html"><span class="pcimg"><img src="assets/pj/earth.jpg" alt="Earth" loading="lazy"></span><span class="pcmeta"><span>Earth</span><span>2026</span></span></a>
+    <a class="pcard" href="project-painting.html"><span class="pcimg"><img src="assets/pj/painting.jpg" alt="Painting" loading="lazy"></span><span class="pcmeta"><span>Painting</span><span>2026</span></span></a>
     <div class="pcard pcload"><span class="pcimg"><span>Loading 2027</span></span><span class="pcmeta"><span>…</span><span>2027</span></span></div>
   </div>
 </section>
@@ -85,6 +105,6 @@
 <dialog id="reel"><video id="reelVid" src="assets/showreel.mp4" controls playsinline preload="none"></video><button id="reelX">Close</button></dialog>
 </div>
 <div id="tl" aria-hidden="true"><div class="tlr"></div><div class="tlp"><span class="tc">00:00:00:00</span></div></div>
-<script src="fx.js?v=87"></script>
+<script src="fx.js?v=91"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const H=document.documentElement;
 let LANG='en';try{LANG=localStorage.getItem('vr_lang')||'en'}catch(_){}
 const NL=LANG==='nl';const tr=(en,nl)=>NL?nl:en;H.lang=NL?'nl':'en';
 const DICT={
- 'Services':'Diensten','What I do.':'Wat ik doe.','From raw footage to a finished edit. Pacing, sound design and colour that keep people watching.':'Van ruw materiaal tot een afgewerkte edit. Tempo, sound design en kleur die mensen laten blijven kijken.','Compositing, motion graphics and effects that make a shot hit harder. After Effects for clean work, TouchDesigner for real-time visuals.':'Compositing, motion graphics en effecten die een shot sterker maken. After Effects voor strak werk, TouchDesigner voor realtime visuals.','Immersive art':'Immersive art','Interactive installations and projections that react to people, movement and sound.':'Interactieve installaties en projecties die reageren op mensen, beweging en geluid.','Filming · Editing · Colour · Sound':'Filmen · Editen · Kleur · Geluid','TouchDesigner · Projection · Interaction · Installations':'TouchDesigner · Projectie · Interactie · Installaties','Have a project in mind?':'Een project in gedachten?',"Let's talk →":'Laten we praten →','Start a project →':'Start een project →','Visual stories':'Visuele verhalen','that move.':'die raken.','Hey, I\'m Renzo, a VFX artist and video editor from Rotterdam. I turn raw footage and wild ideas into visuals that stick, from the first idea to the final frame.':'Hey, ik ben Renzo, VFX-artiest en video editor uit Rotterdam. Ik maak van ruw materiaal en wilde ideeën visuals die blijven hangen, van het eerste idee tot het laatste frame.','Work':'Werk','[Work]':'[Werk]','selected work':'geselecteerd werk','Worked with':'Gewerkt met','All work →':'Al het werk →','Tap again to open':'Tik nog een keer om te openen','2026 — 2027':'2026 — 2027','[ View all work ]':'[ Bekijk al het werk ]','side projects':'zijprojecten','Loading 2027':'Laden 2027',
+ 'Services':'Diensten','Slide':'Slide','Grid':'Grid','drag to explore':'sleep om te bekijken','Loading 2027':'Laden 2027','Editing and VFX for artists, brands and creators.':'Editing en VFX voor artiesten, merken en makers.','From raw footage to a finished edit. I cut on rhythm, shape the sound and grade the colour, so people keep watching until the end.':'Van ruw materiaal tot een afgewerkte edit. Ik knip op ritme, werk het geluid uit en geef het kleur, zodat mensen blijven kijken tot het eind.','Short-form edits for social':'Korte edits voor social','Longer edits and recaps':'Langere edits en recaps','Colour grading':'Kleurcorrectie','Sound design and music sync':'Sound design en muziek op beeld','Filming on location':'Filmen op locatie','Effects that make a shot hit harder. Clean compositing and motion graphics, or real-time visuals that react to sound.':'Effecten die een shot sterker maken. Strakke compositing en motion graphics, of realtime visuals die reageren op geluid.','Compositing and clean-up':'Compositing en clean-up','Motion graphics and titles':'Motion graphics en titels','Audio-reactive visuals':'Visuals die reageren op geluid','Real-time visuals for screens and events':'Realtime visuals voor schermen en events','Video editing':'Video editing','& filming':'& filmen','What I do.':'Wat ik doe.','From raw footage to a finished edit. Pacing, sound design and colour that keep people watching.':'Van ruw materiaal tot een afgewerkte edit. Tempo, sound design en kleur die mensen laten blijven kijken.','Compositing, motion graphics and effects that make a shot hit harder. After Effects for clean work, TouchDesigner for real-time visuals.':'Compositing, motion graphics en effecten die een shot sterker maken. After Effects voor strak werk, TouchDesigner voor realtime visuals.','Immersive art':'Immersive art','Interactive installations and projections that react to people, movement and sound.':'Interactieve installaties en projecties die reageren op mensen, beweging en geluid.','Filming · Editing · Colour · Sound':'Filmen · Editen · Kleur · Geluid','TouchDesigner · Projection · Interaction · Installations':'TouchDesigner · Projectie · Interactie · Installaties','Have a project in mind?':'Een project in gedachten?',"Let's talk →":'Laten we praten →','Start a project →':'Start een project →','Visual stories':'Visuele verhalen','that move.':'die raken.','Hey, I\'m Renzo, a VFX artist and video editor from Rotterdam. I turn raw footage and wild ideas into visuals that stick, from the first idea to the final frame.':'Hey, ik ben Renzo, VFX-artiest en video editor uit Rotterdam. Ik maak van ruw materiaal en wilde ideeën visuals die blijven hangen, van het eerste idee tot het laatste frame.','Work':'Werk','[Work]':'[Werk]','selected work':'geselecteerd werk','Worked with':'Gewerkt met','All work →':'Al het werk →','Tap again to open':'Tik nog een keer om te openen','2026 — 2027':'2026 — 2027','[ View all work ]':'[ Bekijk al het werk ]','side projects':'zijprojecten','Loading 2027':'Laden 2027',
  'Audio-reactive visual':'Visual op geluid','Public space visual':'Visual voor publieke ruimte','Interactive scene':'Interactieve scène','Project':'Project','Role':'Rol','Year':'Jaar','Concept, visuals':'Concept, visuals','🎨 Colours':'🎨 Kleuren','Watch showreel 2026':'Bekijk showreel 2026',
  "Hey, I'm Renzo.":'Hey, ik ben Renzo.','Video editor and VFX artist from Rotterdam.':'Video editor en VFX-artiest uit Rotterdam.',
  'My cuts are sharper than a kitchen knife.':'Mijn cuts zijn scherper dan een koksmes.','Powered by playlists and one more render.':'Draait op playlists en nog één render.',
@@ -239,9 +239,30 @@ document.addEventListener('click',e=>{const a=e.target.closest('.goback');if(!a)
   if(a.classList.contains('mm-back')){e.preventDefault();e.stopPropagation();H.classList.remove('mm-open');const mm=document.querySelector('.mmenu');mm&&mm.setAttribute('aria-hidden','true');return}
   if(history.length>1&&document.referrer.startsWith(location.origin)||sessionStorage.getItem('vr_nav_hist')==='1'){e.preventDefault();e.stopPropagation();history.back()}},true);
 
+/* ---------- curved work slider ---------- */
+function workSlider(){const st=document.querySelector('.wslide');if(!st||st.dataset.on)return;st.dataset.on='1';
+  const cards=[...st.querySelectorAll('.wcard')];let off=0,vel=0,drag=false,lx=0,moved=0,hover=false,raf=0;
+  const view=document.querySelector('.wview'),grid=document.querySelector('.pgrid2');
+  const setV=v=>{view.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));st.style.display=v==='slide'?'':'none';grid.style.display=v==='grid'?'':'none';try{localStorage.setItem('vr_wview',v)}catch(_){}};
+  view.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
+  let v0='slide';try{v0=localStorage.getItem('vr_wview')||'slide'}catch(_){}setV(v0);
+  function frame(){if(!st.isConnected)return;const W=st.clientWidth,cw=cards[0].offsetWidth,gap=Math.max(14,W*.012),step=cw+gap,total=step*cards.length,R=W*(W<700?.9:.55);
+    if(!drag){off+=vel;vel*=.94;if(!hover&&Math.abs(vel)<.2)off+=.35}
+    cards.forEach((c,i)=>{let x=((i*step-off)%total+total)%total;if(x>total/2)x-=total;const a=x/R;
+      if(Math.abs(a)>1.35){c.style.visibility='hidden';return}c.style.visibility='';
+      const tx=R*Math.sin(a),tz=R*(1-Math.cos(a))*.85;c.style.transform=`translate(-50%,-50%) translate3d(${tx}px,0,${tz}px) rotateY(${-a}rad)`;c.style.zIndex=String(1000-Math.round(Math.abs(x)))});
+    raf=requestAnimationFrame(frame)}
+  st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;st.setPointerCapture(e.pointerId);st.classList.add('grab')});
+  st.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);off-=dx;vel=-dx});
+  const up=()=>{drag=false;st.classList.remove('grab')};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+  st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();off+=e.deltaX}},{passive:false});
+  st.addEventListener('mouseenter',()=>hover=true);st.addEventListener('mouseleave',()=>hover=false);
+  frame()}
+
 function initPage(){
   document.querySelectorAll('.yr').forEach(e=>e.textContent='©2027');
-  i18n(document.getElementById('pg'));langBtns();workRows();sideVids();sndBtns();wpeek.hide();
+  i18n(document.getElementById('pg'));langBtns();workRows();sideVids();sndBtns();workSlider();wpeek.hide();
   // hover video previews
   document.querySelectorAll('.it video').forEach(v=>{
     v.removeAttribute('autoplay');v.pause();const it=v.closest('.it');
@@ -286,7 +307,7 @@ function initPage(){
     if(btn)btn.addEventListener('click',e=>{e.stopPropagation();pk.hidden=!pk.hidden});
     pk.addEventListener('click',e=>{const b=e.target.closest('button[data-th]');if(!b)return;e.stopPropagation();
       const th=b.dataset.th;if(th)H.dataset.theme=th;else delete H.dataset.theme;
-      try{localStorage.setItem('vr_theme2',th||'classic')}catch(_){}mark();H.dispatchEvent(new Event('vr-theme'))});
+      try{localStorage.setItem('vr_theme3',th||'classic')}catch(_){}mark();H.dispatchEvent(new Event('vr-theme'))});
   })();
   // mobile menu
   (function(){

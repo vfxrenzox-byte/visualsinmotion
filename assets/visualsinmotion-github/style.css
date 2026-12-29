@@ -961,3 +961,62 @@ body{font-stretch:100%}
 .hclock b{display:none!important}
 html[data-theme="sunset"]{--btn:#ff7a2e;--btnfg:#140a10}
 .fstrip{background-image:none!important}
+
+/* ===== services page v2: clear rows with a clip, list and tools ===== */
+.svh{margin-bottom:0}
+.svh-sub{margin:18px 0 0;font-size:clamp(18px,1.6vw,26px);letter-spacing:-.02em;opacity:.75;max-width:40ch}
+.svx-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);padding:clamp(40px,6vw,90px) 0;border-bottom:1px solid rgba(127,127,127,.25)}
+.svx-l{position:sticky;top:90px;align-self:start}
+.svx-l .cap{display:block;margin-bottom:14px}
+.svx-t{margin:0;font-family:ARX,AR,sans-serif;font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:clamp(36px,5.6vw,96px);line-height:.9;letter-spacing:-.02em}
+.svx-media{margin:0 0 clamp(20px,2vw,28px)!important;aspect-ratio:16/9!important;border-radius:8px}
+.svx-p{margin:0 0 22px;font-size:clamp(17px,1.35vw,22px);line-height:1.45;max-width:46ch}
+.svx-list{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid rgba(127,127,127,.25)}
+.svx-list li{padding:12px 0;border-bottom:1px solid rgba(127,127,127,.25);font-size:16px;display:flex;justify-content:space-between}
+.svx-list li::after{content:"→";opacity:.35;transition:transform .3s,opacity .3s}
+.svx-row:hover .svx-list li::after{opacity:.6}
+.svx-tools{margin:0;font-family:var(--mono);font-size:12px;opacity:.55}
+.svx-row:hover .svx-t{color:var(--c1)}
+html:not([data-theme]) .svx-row:hover .svx-t{color:#5e9a00}
+.svcpage .svc-cta{margin-top:clamp(50px,6vw,90px)}
+@media (max-width:800px){.svx-row{grid-template-columns:1fr}.svx-l{position:static}}
+.svx-list li::after{content:none!important}
+
+/* ===== HAZE: soft lavender colour mode (main) ===== */
+html[data-theme="haze"]{--bg:#ece6f3;--fg:#1a1420;--muted:#d6cde4;--lbl:#6a3fd8;--btn:#1a1420;--btnfg:#f3eef8;--mint:#7d5cff;--plum2:#ff6fae;--c1:#7d5cff;--c2:#ff7ab6;--ink:#1a1420}
+html[data-theme="haze"],html[data-theme="haze"] body{background:linear-gradient(180deg,#f3dcee 0%,#e9e3f4 38%,#dde0f4 72%,#e6e2f1 100%) fixed!important}
+html[data-theme="haze"] .nav{background:rgba(240,232,246,.82)!important}
+html[data-theme="haze"] .cb-hero,html[data-theme="haze"] .hello,html[data-theme="haze"] .extras,html[data-theme="haze"] .page,html[data-theme="haze"] .calm{background:transparent!important}
+html[data-theme="haze"] footer,html[data-theme="haze"] .contactpage{background:#1a1420}
+html[data-theme="haze"] .thm i{background:linear-gradient(90deg,#ece6f3 50%,#7d5cff 50%)}
+html[data-theme="haze"] .bigtxt .acc .w,html[data-theme="haze"] .bigtxt .acc .w.lit{color:#6a3fd8!important}
+html[data-theme="haze"] .bigtxt .w.lit{text-shadow:0 0 24px rgba(125,92,255,.35)!important}
+html[data-theme="haze"] .fcta{color:#fff!important}
+html[data-theme="haze"] .cb-hero .grain{opacity:.12!important}
+
+/* ===== work slider (curved) ===== */
+.wview{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 clamp(10px,1.5vw,20px);font-family:var(--mono);font-size:12px}
+.wview button{background:none;border:0;color:inherit;font:inherit;opacity:.45;cursor:pointer;padding:4px 2px}
+.wview button.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.wview span{opacity:.35}
+.wslide{position:relative;height:clamp(380px,44vw,640px);perspective:1400px;perspective-origin:50% 50%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;margin:0 calc(-1*var(--pad))}
+.wslide.grab{cursor:grabbing}
+.wtrack{position:absolute;inset:0;transform-style:preserve-3d}
+.wcard{position:absolute;left:50%;top:50%;width:clamp(200px,19vw,300px);transform-style:preserve-3d;color:inherit;will-change:transform}
+.wlab{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.6;margin:0 0 6px 2px}
+.wimg{display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 18px 40px rgba(20,10,40,.18)}
+.wimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .6s var(--ease)}
+.wcard:hover .wimg img{transform:scale(1.05)}
+.wcload .wimg{display:grid;place-items:center;background:rgba(127,127,127,.12);border:1px dashed rgba(127,127,127,.45);box-shadow:none}
+.wcload .wimg span{font-family:var(--mono);font-size:13px;color:var(--c1)}
+.wslide-hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--mono);font-size:11px;opacity:.4;margin:0;pointer-events:none}
+@media (max-width:700px){.wcard{width:58vw}.wslide{height:110vw}}
+/* haze: light timeline + accents */
+html[data-theme="haze"] #tl{background:rgba(238,232,246,.94)!important;border-top:1px solid rgba(26,20,32,.12)}
+html[data-theme="haze"] .tlr{background-image:repeating-linear-gradient(90deg,rgba(26,20,32,.25) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(26,20,32,.45) 0 1px,transparent 1px 60px)}
+html[data-theme="haze"] .more{background:#7d5cff!important;color:#fff!important}
+/* slider: smaller cards, stronger curve, fully in view */
+.wcard{width:clamp(170px,15vw,250px)}
+.wslide{height:clamp(340px,32vw,500px)}
+.calmpage .ph-h{margin-bottom:clamp(14px,2vw,26px)}
+@media (max-width:700px){.wcard{width:52vw}.wslide{height:96vw}}
