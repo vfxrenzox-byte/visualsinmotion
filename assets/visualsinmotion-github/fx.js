@@ -6,7 +6,8 @@ const H=document.documentElement;
 let LANG='en';try{LANG=localStorage.getItem('vr_lang')||'en'}catch(_){}
 const NL=LANG==='nl';const tr=(en,nl)=>NL?nl:en;H.lang=NL?'nl':'en';
 const DICT={
- 'Services':'Diensten','🎨 Colours':'🎨 Kleuren','Watch showreel 2026':'Bekijk showreel 2026',
+ 'Services':'Diensten','What I do.':'Wat ik doe.','From raw footage to a finished edit. Pacing, sound design and colour that keep people watching.':'Van ruw materiaal tot een afgewerkte edit. Tempo, sound design en kleur die mensen laten blijven kijken.','Compositing, motion graphics and effects that make a shot hit harder. After Effects for clean work, TouchDesigner for real-time visuals.':'Compositing, motion graphics en effecten die een shot sterker maken. After Effects voor strak werk, TouchDesigner voor realtime visuals.','Immersive art':'Immersive art','Interactive installations and projections that react to people, movement and sound.':'Interactieve installaties en projecties die reageren op mensen, beweging en geluid.','Filming · Editing · Colour · Sound':'Filmen · Editen · Kleur · Geluid','TouchDesigner · Projection · Interaction · Installations':'TouchDesigner · Projectie · Interactie · Installaties','Have a project in mind?':'Een project in gedachten?',"Let's talk →":'Laten we praten →','Start a project →':'Start een project →','Visual stories':'Visuele verhalen','that move.':'die raken.','Hey, I\'m Renzo, a VFX artist and video editor from Rotterdam. I turn raw footage and wild ideas into visuals that stick, from the first idea to the final frame.':'Hey, ik ben Renzo, VFX-artiest en video editor uit Rotterdam. Ik maak van ruw materiaal en wilde ideeën visuals die blijven hangen, van het eerste idee tot het laatste frame.','Work':'Werk','[Work]':'[Werk]','selected work':'geselecteerd werk','Worked with':'Gewerkt met','All work →':'Al het werk →','Tap again to open':'Tik nog een keer om te openen','2026 — 2027':'2026 — 2027','[ View all work ]':'[ Bekijk al het werk ]','side projects':'zijprojecten','Loading 2027':'Laden 2027',
+ 'Audio-reactive visual':'Visual op geluid','Public space visual':'Visual voor publieke ruimte','Interactive scene':'Interactieve scène','Project':'Project','Role':'Rol','Year':'Jaar','Concept, visuals':'Concept, visuals','🎨 Colours':'🎨 Kleuren','Watch showreel 2026':'Bekijk showreel 2026',
  "Hey, I'm Renzo.":'Hey, ik ben Renzo.','Video editor and VFX artist from Rotterdam.':'Video editor en VFX-artiest uit Rotterdam.',
  'My cuts are sharper than a kitchen knife.':'Mijn cuts zijn scherper dan een koksmes.','Powered by playlists and one more render.':'Draait op playlists en nog één render.',
  '[ Read More ]':'[ Lees meer ]','Probably rendering something right now':'Waarschijnlijk ben ik nu iets aan het renderen',
@@ -63,7 +64,7 @@ const isHome=p=>/(^|\/)(index\.html)?$/.test(p||location.pathname);
 })();
 
 /* ---------- tab title when you leave ---------- */
-(function(){let keep=document.title,tm=0;const msgs=NL?['Kom terug, nog aan het renderen…','De pasta wordt koud 🍝']:['Come back, still rendering…','The pasta is getting cold 🍝'];
+(function(){let keep=document.title,tm=0;const msgs=NL?['Kom terug, nog aan het renderen…','Kom terug, nog aan het renderen…']:['Come back, still rendering…','Come back, still rendering…'];
   document.addEventListener('visibilitychange',()=>{clearInterval(tm);
     if(document.hidden){keep=document.title;let i=0;document.title=msgs[0];tm=setInterval(()=>{i^=1;document.title=msgs[i]},2500)}
     else document.title=keep})})();
@@ -99,7 +100,7 @@ const isHome=p=>/(^|\/)(index\.html)?$/.test(p||location.pathname);
     document.querySelectorAll('.ltime').forEach(e=>e.textContent=(NL?`Het is ${now} in Rotterdam`:`It's ${now} in Rotterdam`));
     document.querySelectorAll('.ltime-s').forEach(e=>e.textContent=now);
     const h=+now.slice(0,2),g=h<5?tr('Late night editing?','Nachtje editen?'):h<12?tr('Good morning','Goedemorgen'):h<18?tr('Good afternoon','Goedemiddag'):h<23?tr('Good evening','Goedenavond'):tr("Kitchen's closed",'Keuken is dicht');
-    document.querySelectorAll('.greet').forEach(e=>e.textContent=' · '+g)};
+    document.querySelectorAll('.greet').forEach(e=>e.textContent='')};
   window.__clock=t;t();setInterval(t,15000);
 })();
 
@@ -114,7 +115,7 @@ const isHome=p=>/(^|\/)(index\.html)?$/.test(p||location.pathname);
 /* ---------- copy-email toast ---------- */
 const toast=document.createElement('div');toast.className='toast';toast.textContent=tr('Copied! ✓','Gekopieerd! ✓')+'  vfxrenzox@gmail.com';document.body.appendChild(toast);let toastTm;
 document.addEventListener('click',e=>{
-  const el=e.target.closest('.fsub, .copydc');if(!el)return;e.preventDefault();
+  const el=e.target.closest('.fsub, .copydc, .fcta');if(!el)return;if(!el.classList.contains('fcta'))e.preventDefault();
   const dc=el.classList.contains('copydc');const mail=dc?el.dataset.copy:'vfxrenzox@gmail.com';
   toast.textContent=tr('Copied! ✓','Gekopieerd! ✓')+(dc?'  Discord: ':'  ')+mail;
   const done=()=>{toast.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>toast.classList.remove('show'),1800)};
@@ -201,8 +202,46 @@ function scramble(a){if(a.dataset.scr==='1')return;const txt=a.dataset.txt||(a.d
 function navScr(){document.querySelectorAll('.nav .l a, .nav .r a, .mm-links a').forEach(a=>{
   if(a.dataset.scrb)return;a.dataset.scrb='1';a.addEventListener('mouseenter',()=>scramble(a))})}
 
+/* ---------- work list: floating preview + click to enlarge ---------- */
+const wpeek=(()=>{const d=document.createElement('div');d.className='wpeek';d.innerHTML='<img alt="">';document.body.appendChild(d);
+  let x=0,y=0,px=0,py=0,run=false;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY},{passive:true});
+  const loop=()=>{px+=(x-px)*.18;py+=(y-py)*.18;d.style.left=px+'px';d.style.top=py+'px';if(run)requestAnimationFrame(loop)};
+  return{show(src){d.querySelector('img').src=src;if(!run){run=true;px=x;py=y;loop()}d.classList.add('on')},hide(){d.classList.remove('on');run=false}}})();
+function homeFeat(){const f=document.querySelector('.wfeat');if(!f)return;const v=f.querySelector('video');
+  document.querySelectorAll('.hrow[data-clip]').forEach(r=>{if(r.dataset.hb)return;r.dataset.hb='1';
+    const set=()=>{document.querySelectorAll('.hrow').forEach(x=>x.classList.toggle('on',x===r));f.href=r.getAttribute('href');
+      if(!v.src.endsWith(r.dataset.clip)){v.style.opacity=0;setTimeout(()=>{v.poster=r.dataset.poster;v.src=r.dataset.clip;v.style.objectFit=r.dataset.fit;v.play().catch(()=>{});v.style.opacity=1},180)}};
+    r.addEventListener('mouseenter',set);r.addEventListener('focus',set);
+    let was=false;r.addEventListener('pointerdown',e=>{was=r.classList.contains('on')||e.pointerType==='mouse'});
+    r.addEventListener('click',e=>{if(!was){e.preventDefault();set()}})});
+  const first=document.querySelector('.hrow[data-clip]');first&&first.classList.add('on')}
+function workRows(){homeFeat();document.querySelectorAll('.wrow:not(.hrow)').forEach(r=>{if(r.dataset.wb)return;r.dataset.wb='1';
+  r.addEventListener('mouseenter',()=>wpeek.show(r.dataset.img));r.addEventListener('mouseleave',()=>wpeek.hide());
+  r.addEventListener('click',e=>{wpeek.hide();if(r.getAttribute('href')!=='#')return;e.preventDefault();const lb=document.querySelector('.lb');if(lb){lb.querySelector('img').src=r.dataset.img;lb.classList.add('open')}})})}
+
+/* ---------- side project videos: only load/play when visible ---------- */
+function sideVids(){document.querySelectorAll('.sv video').forEach(v=>{if(v.dataset.ob)return;v.dataset.ob='1';
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})},{rootMargin:'100px'}).observe(v)})}
+
+/* ---------- sound on/off on clips (one at a time) ---------- */
+function sndBtns(){document.querySelectorAll('.wfeat, .side .sv, .pj-hero').forEach(box=>{
+  if(box.querySelector('.snd'))return;const v=box.querySelector('video');if(!v)return;
+  const b=document.createElement('button');b.type='button';b.className='snd';
+  const lab=()=>{b.textContent=v.muted?tr('Sound on','Geluid aan'):tr('Sound off','Geluid uit');b.classList.toggle('live',!v.muted)};lab();
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
+    const on=v.muted;document.querySelectorAll('video').forEach(o=>{if(o!==v){o.muted=true}});
+    document.querySelectorAll('.snd').forEach(x=>{if(x!==b){x.textContent=tr('Sound on','Geluid aan');x.classList.remove('live')}});
+    if(on&&!v.src&&v.dataset.src)v.src=v.dataset.src;v.muted=!on;if(on)v.play().catch(()=>{});lab()});
+  v.addEventListener('volumechange',lab);box.appendChild(b)})}
+
+/* ---------- go back arrow ---------- */
+document.addEventListener('click',e=>{const a=e.target.closest('.goback');if(!a)return;
+  if(a.classList.contains('mm-back')){e.preventDefault();e.stopPropagation();H.classList.remove('mm-open');const mm=document.querySelector('.mmenu');mm&&mm.setAttribute('aria-hidden','true');return}
+  if(history.length>1&&document.referrer.startsWith(location.origin)||sessionStorage.getItem('vr_nav_hist')==='1'){e.preventDefault();e.stopPropagation();history.back()}},true);
+
 function initPage(){
-  i18n(document.getElementById('pg'));langBtns();footFx();navScr();
+  document.querySelectorAll('.yr').forEach(e=>e.textContent='©2027');
+  i18n(document.getElementById('pg'));langBtns();workRows();sideVids();sndBtns();wpeek.hide();
   // hover video previews
   document.querySelectorAll('.it video').forEach(v=>{
     v.removeAttribute('autoplay');v.pause();const it=v.closest('.it');
@@ -210,7 +249,7 @@ function initPage(){
   });
   // easter egg: 5 fast clicks on the menu logo
   (function(){
-    const lg=document.querySelector('.nav .logo');if(!lg)return;let n=0,tm;
+    return;const lg=null;let n=0,tm;
     lg.addEventListener('click',e=>{
       if(!isHome())return; e.preventDefault();n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);
       if(n>=5){n=0;rain()}
@@ -287,7 +326,7 @@ async function go(url,push=true){
   const swap=()=>{
     oPg.replaceWith(document.adoptNode(nPg));
     document.title=doc.title;
-    if(push)history.pushState({url},'',url);
+    if(push){history.pushState({url},'',url);try{sessionStorage.setItem('vr_nav_hist','1')}catch(_){}}
     H.classList.remove('mm-open','whip-out');
     scrollTo(0,0);initPage();window.__tlUpd&&window.__tlUpd();
   };
