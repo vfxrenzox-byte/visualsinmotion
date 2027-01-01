@@ -72,7 +72,7 @@ const isHome=p=>/(^|\/)(index\.html)?$/.test(p||location.pathname);
 /* ---------- back to top (spinning logo) ---------- */
 (function(){const b=document.createElement('button');b.className='totop';b.type='button';b.setAttribute('aria-label','Back to top');
   b.innerHTML='<img src="assets/logo-lime.png" alt="">';document.body.appendChild(b);let footVis=false,io=null;
-  const upd=()=>b.classList.toggle('show',scrollY>innerHeight*.7&&scrollY+innerHeight<H.scrollHeight-170);
+  const upd=()=>b.classList.toggle("show",scrollY>innerHeight*.7);
   const watch=()=>upd();
   addEventListener('scroll',upd,{passive:true});window.__topWatch=watch;watch();
   b.addEventListener('click',()=>{b.classList.add('spin');scrollTo({top:0,behavior:'smooth'});setTimeout(()=>b.classList.remove('spin'),900)})})();
