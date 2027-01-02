@@ -1252,3 +1252,12 @@ html[data-theme] .nx-hero .nx-l1{color:#fff!important;-webkit-text-fill-color:#f
 .vm-mark{display:block;width:64px;aspect-ratio:1.658/1;background:var(--fg,#0b0b0b);-webkit-mask:url(assets/vm-mark.png) center/contain no-repeat;mask:url(assets/vm-mark.png) center/contain no-repeat}
 .nav a.logo:hover .vm-mark{opacity:.75}
 @media(max-width:760px){.vm-mark{width:54px}}
+/* intro + bottom use the new VM mark */
+#tr .tr-mark{display:block;width:clamp(150px,18vw,260px);aspect-ratio:1.658/1;background:var(--fg,#0b0b0b);-webkit-mask:url(assets/vm-mark.png) center/contain no-repeat;mask:url(assets/vm-mark.png) center/contain no-repeat;opacity:0;transform:scale(.94);will-change:opacity,transform}
+html.vr-in.logo-in #tr .tr-mark{opacity:1;transform:scale(1);transition:opacity .7s var(--ease),transform 1s var(--ease)}
+html.vr-in.reveal #tr .tr-mark{opacity:0;transform:scale(1.05);transition:opacity .6s ease,transform 1s var(--ease)}
+.nx-liquid .nx-logo.nx-vm{width:min(26vw,330px)!important;filter:drop-shadow(0 0 24px rgba(255,255,255,.18))!important;transform:translate(-50%,-50%)!important}
+@media(max-width:900px){.nx-liquid .nx-logo.nx-vm{transform:none!important;width:56vw!important}}
+.vm-inline{display:inline-block;vertical-align:middle;aspect-ratio:1.658/1;background:currentColor;-webkit-mask:url(/assets/vm-mark.png) center/contain no-repeat;mask:url(/assets/vm-mark.png) center/contain no-repeat}
+.fblogo.vm-inline{height:1em;width:auto}
+.nf-logo.vm-inline{height:auto}
