@@ -1248,3 +1248,7 @@ html[data-theme] .nx-hero .nx-l1{color:#fff!important;-webkit-text-fill-color:#f
  .nx-row .nx-cta span{font-size:14px}
  .nx-liquid#contact{min-height:min(100vh,900px)}
 }
+/* new VM mark in the nav, takes the theme colour */
+.vm-mark{display:block;width:64px;aspect-ratio:1.658/1;background:var(--fg,#0b0b0b);-webkit-mask:url(assets/vm-mark.png) center/contain no-repeat;mask:url(assets/vm-mark.png) center/contain no-repeat}
+.nav a.logo:hover .vm-mark{opacity:.75}
+@media(max-width:760px){.vm-mark{width:54px}}
