@@ -1261,3 +1261,21 @@ html.vr-in.reveal #tr .tr-mark{opacity:0;transform:scale(1.05);transition:opacit
 .vm-inline{display:inline-block;vertical-align:middle;aspect-ratio:1.658/1;background:currentColor;-webkit-mask:url(/assets/vm-mark.png) center/contain no-repeat;mask:url(/assets/vm-mark.png) center/contain no-repeat}
 .fblogo.vm-inline{height:1em;width:auto}
 .nf-logo.vm-inline{height:auto}
+/* ===== Monochrome: only light (haze slot) + dark, coloured chrome stays ===== */
+html[data-theme="haze"]{--bg:#f6f6f4;--fg:#0b0b0b;--muted:#e3e3e0;--lbl:#555;--btn:#0b0b0b;--btnfg:#fff;--mint:#0b0b0b;--plum2:#ff6fae;--c1:#7d5cff;--c2:#ff7ab6;--ink:#0b0b0b}
+html[data-theme="haze"],html[data-theme="haze"] body{background:#f6f6f4!important}
+html[data-theme="haze"] .nav{background:rgba(246,246,244,.86)!important}
+html[data-theme="haze"] footer,html[data-theme="haze"] .contactpage{background:#0b0b0b}
+html[data-theme="haze"] .bigtxt .acc .w,html[data-theme="haze"] .bigtxt .acc .w.lit{color:#0b0b0b!important}
+html[data-theme="haze"] .bigtxt .w.lit{text-shadow:none!important}
+html[data-theme="haze"] #tl{background:rgba(246,246,244,.94)!important;border-top:1px solid rgba(0,0,0,.1)}
+html[data-theme="haze"] .tlr{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,transparent 1px 60px)}
+html[data-theme="haze"] .more{background:#0b0b0b!important;color:#fff!important}
+html[data-theme="dark"]{--bg:#0b0b0b;--fg:#f4f4f0;--muted:#262626;--lbl:#9a9a9a;--btn:#f4f4f0;--btnfg:#0b0b0b;--mint:#f4f4f0;--c1:#7d5cff;--c2:#ff7ab6}
+html[data-theme="dark"] .more{background:#f4f4f0!important;color:#0b0b0b!important}
+/* CTA button black/white instead of accent colour */
+.nx-cta a,.nx-row .nx-cta a{background:#fff!important;color:#0b0b0b!important;-webkit-text-fill-color:#0b0b0b!important}
+/* light/dark toggle: half-filled circle */
+.thm i{background:linear-gradient(90deg,#0b0b0b 50%,#f4f4f0 50%)!important}
+html[data-theme="dark"] .thm i{background:linear-gradient(90deg,#f4f4f0 50%,#0b0b0b 50%)!important}
+.thpick{display:none!important}

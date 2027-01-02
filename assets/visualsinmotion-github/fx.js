@@ -300,21 +300,20 @@ function initPage(){
       box.hidden=false;box.style.animation='none';box.offsetHeight;box.style.animation='';}
     lis.forEach(li=>{li.addEventListener('click',()=>show(li));li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li)}})});
   })();
-  // colour picker
+  // light / dark toggle
   (function(){
-    const pk=document.querySelector('.thpick'),btn=document.querySelector('.thm');if(!pk)return;
-    const mark=()=>pk.querySelectorAll('button[data-th]').forEach(b=>b.classList.toggle('on',(b.dataset.th||'')===(H.dataset.theme||'')));mark();
-    if(btn)btn.addEventListener('click',e=>{e.stopPropagation();pk.hidden=!pk.hidden});
-    pk.addEventListener('click',e=>{const b=e.target.closest('button[data-th]');if(!b)return;e.stopPropagation();
-      const th=b.dataset.th;if(th)H.dataset.theme=th;else delete H.dataset.theme;
-      try{localStorage.setItem('vr_theme3',th||'classic')}catch(_){}mark();H.dispatchEvent(new Event('vr-theme'))});
+    const btn=document.querySelector('.thm');
+    const flip=()=>{const th=H.dataset.theme==='dark'?'haze':'dark';H.dataset.theme=th;
+      try{localStorage.setItem('vr_theme3',th)}catch(_){}H.dispatchEvent(new Event('vr-theme'))};
+    if(btn)btn.addEventListener('click',e=>{e.stopPropagation();flip()});
+    window.__vrFlip=flip;
   })();
   // mobile menu
   (function(){
     const bt=document.querySelector('.burger'),mm=document.querySelector('.mmenu');if(!bt||!mm)return;
     const set=o=>{H.classList.toggle('mm-open',o);mm.setAttribute('aria-hidden',!o)};
     bt.addEventListener('click',e=>{e.stopPropagation();set(!H.classList.contains('mm-open'))});
-    const col=mm.querySelector('.mm-col');if(col)col.addEventListener('click',e=>{e.stopPropagation();const pk=document.querySelector('.thpick');if(pk)pk.hidden=!pk.hidden});
+    const col=mm.querySelector('.mm-col');if(col)col.addEventListener('click',e=>{e.stopPropagation();if(window.__vrFlip)window.__vrFlip()});
   })();
   // scroll glow text
   (function(){
